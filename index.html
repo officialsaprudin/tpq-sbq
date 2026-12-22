@@ -28,7 +28,7 @@
             transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
         }
         #desktop-menu {
-            max-width: 680px;
+            max-width: 820px;
             opacity: 1;
             margin-left: 0.75rem;
             overflow: hidden;
@@ -81,6 +81,7 @@
                 <button onclick="switchView('data-santri')" class="nav-btn px-3.5 py-1.5 rounded-full text-xs font-bold hover:bg-white/15 transition flex items-center" data-target="data-santri"><i class="fa-solid fa-users mr-1.5"></i>Data Santri</button>
                 <button onclick="switchView('kelas')" class="nav-btn px-3.5 py-1.5 rounded-full text-xs font-bold hover:bg-white/15 transition flex items-center" data-target="kelas"><i class="fa-solid fa-chalkboard-user mr-1.5"></i>Kelas</button>
                 <button onclick="switchView('rekap')" class="nav-btn px-3.5 py-1.5 rounded-full text-xs font-bold hover:bg-white/15 transition flex items-center" data-target="rekap"><i class="fa-solid fa-file-lines mr-1.5"></i>Rekap</button>
+                <button onclick="switchView('helpdesk')" class="nav-btn px-3.5 py-1.5 rounded-full text-xs font-bold hover:bg-white/15 transition flex items-center" data-target="helpdesk"><i class="fa-solid fa-circle-question mr-1.5"></i>Help Desk</button>
                 <button id="btn-logout" title="Keluar" class="ml-1.5 w-8 h-8 flex items-center justify-center bg-red-500/90 hover:bg-red-600 rounded-full text-xs font-bold transition shadow"><i class="fa-solid fa-right-from-bracket"></i></button>
             </div>
         </div>
@@ -94,24 +95,28 @@
 
     <!-- Mobile Floating Bottom Navigation Tab (Otomatis aktif di mode HP) -->
     <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-4 inset-x-4 z-50 hidden">
-        <div class="bg-indigo-950/85 backdrop-blur-xl text-indigo-200 px-2 py-1.5 rounded-2xl shadow-2xl border border-white/15 flex justify-around items-center">
-            <button onclick="switchView('dashboard')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-3 rounded-xl transition-all duration-200" data-target="dashboard">
+        <div class="bg-indigo-950/85 backdrop-blur-xl text-indigo-200 px-1.5 py-1.5 rounded-2xl shadow-2xl border border-white/15 flex justify-around items-center">
+            <button onclick="switchView('dashboard')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-2 sm:px-3 rounded-xl transition-all duration-200" data-target="dashboard">
                 <i class="fa-solid fa-chart-pie text-sm"></i>
                 <span class="text-[10px] font-bold mt-0.5">Home</span>
             </button>
-            <button onclick="switchView('data-santri')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-3 rounded-xl transition-all duration-200" data-target="data-santri">
+            <button onclick="switchView('data-santri')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-2 sm:px-3 rounded-xl transition-all duration-200" data-target="data-santri">
                 <i class="fa-solid fa-users text-sm"></i>
                 <span class="text-[10px] font-bold mt-0.5">Santri</span>
             </button>
-            <button onclick="switchView('kelas')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-3 rounded-xl transition-all duration-200" data-target="kelas">
+            <button onclick="switchView('kelas')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-2 sm:px-3 rounded-xl transition-all duration-200" data-target="kelas">
                 <i class="fa-solid fa-chalkboard-user text-sm"></i>
                 <span class="text-[10px] font-bold mt-0.5">Kelas</span>
             </button>
-            <button onclick="switchView('rekap')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-3 rounded-xl transition-all duration-200" data-target="rekap">
+            <button onclick="switchView('rekap')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-2 sm:px-3 rounded-xl transition-all duration-200" data-target="rekap">
                 <i class="fa-solid fa-file-lines text-sm"></i>
                 <span class="text-[10px] font-bold mt-0.5">Rekap</span>
             </button>
-            <button id="btn-logout-mobile" class="flex flex-col items-center justify-center py-1.5 px-3 rounded-xl text-red-400 hover:bg-red-500/20 transition-all duration-200">
+            <button onclick="switchView('helpdesk')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-2 sm:px-3 rounded-xl transition-all duration-200" data-target="helpdesk">
+                <i class="fa-solid fa-circle-question text-sm"></i>
+                <span class="text-[10px] font-bold mt-0.5">Bantuan</span>
+            </button>
+            <button id="btn-logout-mobile" class="flex flex-col items-center justify-center py-1.5 px-2 sm:px-3 rounded-xl text-red-400 hover:bg-red-500/20 transition-all duration-200">
                 <i class="fa-solid fa-right-from-bracket text-sm"></i>
                 <span class="text-[10px] font-bold mt-0.5">Keluar</span>
             </button>
@@ -175,10 +180,16 @@
         <!-- View: Dashboard -->
         <div id="view-dashboard" class="view-section">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-3">
-                <div class="flex items-center flex-wrap gap-2">
-                    <h2 id="dash-title" class="text-2xl font-bold text-gray-800">Nama Lembaga</h2>
-                    <button id="btn-edit-lembaga" onclick="openLembagaModal()" class="bg-gray-200 text-gray-600 px-2 py-1 rounded text-xs font-bold hover:bg-gray-300 hidden"><i class="fa-solid fa-pen"></i> Edit</button>
-                    <button id="btn-kelola-bendahara" onclick="openBendaharaModal()" class="bg-amber-100 text-amber-800 px-2.5 py-1 rounded text-xs font-bold hover:bg-amber-200 hidden"><i class="fa-solid fa-user-check mr-1"></i> Pilih Bendahara</button>
+                <div>
+                    <div class="flex items-center flex-wrap gap-2">
+                        <h2 id="dash-title" class="text-2xl font-bold text-gray-800">Nama Lembaga</h2>
+                        <button id="btn-edit-lembaga" onclick="openLembagaModal()" class="bg-gray-200 text-gray-600 px-2 py-1 rounded text-xs font-bold hover:bg-gray-300 hidden"><i class="fa-solid fa-pen"></i> Edit</button>
+                        <button id="btn-kelola-bendahara" onclick="openBendaharaModal()" class="bg-amber-100 text-amber-800 px-2.5 py-1 rounded text-xs font-bold hover:bg-amber-200 hidden"><i class="fa-solid fa-user-check mr-1"></i> Pilih Bendahara</button>
+                        <button id="btn-mode-libur" onclick="toggleModeLibur()" class="bg-gray-100 text-gray-700 border border-gray-300 px-2.5 py-1 rounded text-xs font-bold hover:bg-gray-200 transition"><i class="fa-solid fa-umbrella-beach mr-1"></i> Mode Libur: OFF</button>
+                    </div>
+                    <p id="dash-welcome" class="text-sm text-indigo-700 font-semibold mt-1">
+                        <i class="fa-solid fa-hand-sparkles mr-1.5 text-amber-500"></i>Ahlan Wasahlan, <span id="dash-pengajar-nama" class="font-bold">-</span>
+                    </p>
                 </div>
                 <!-- Filter Dashboard -->
                 <div class="flex items-center space-x-2 w-full md:w-auto">
@@ -189,6 +200,10 @@
                 </div>
             </div>
             
+            <div id="dash-libur-banner" class="hidden mb-6 bg-rose-50 border border-rose-200 text-rose-800 px-4 py-3 rounded-xl flex items-center justify-between gap-3 text-sm">
+                <span><i class="fa-solid fa-umbrella-beach mr-2 text-rose-600"></i><b>Mode Libur Aktif:</b> Auto-Alpa, Scan Absen, dan Hadir Semua dinonaktifkan sementara (kehadiran libur tidak dihitung).</span>
+            </div>
+
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
                 <div class="bg-white p-4 rounded-xl shadow border-l-4 border-indigo-500">
                     <p class="text-sm text-gray-500">Total Santri</p>
@@ -228,6 +243,9 @@
                     <!-- Tombol Scanner Barcode -->
                     <button id="btn-scan-absen" onclick="openScanner()" class="bg-green-600 text-white px-3 py-2 rounded-lg text-sm font-bold shadow hover:bg-green-700 transition whitespace-nowrap">
                         <i class="fa-solid fa-qrcode mr-1"></i> Scan Absen
+                    </button>
+                    <button id="btn-hadir-semua" onclick="absenHadirSemua()" class="bg-emerald-600 text-white px-3 py-2 rounded-lg text-sm font-bold shadow hover:bg-emerald-700 transition whitespace-nowrap">
+                        <i class="fa-solid fa-check-double mr-1"></i> Hadir Semua
                     </button>
                     <button id="btn-tambah-santri" onclick="openModal('tambah')" class="bg-indigo-600 text-white px-3 py-2 rounded-lg text-sm font-bold shadow hover:bg-indigo-700 transition whitespace-nowrap">
                         <i class="fa-solid fa-plus mr-1"></i> Tambah
@@ -301,6 +319,128 @@
             <div id="rekap-container" class="space-y-8"></div>
         </div>
 
+        <!-- View: Help Desk -->
+        <div id="view-helpdesk" class="view-section">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-gray-800 flex items-center"><i class="fa-solid fa-circle-question text-indigo-600 mr-2.5"></i>Help Desk & Panduan Fitur</h2>
+                <p class="text-sm text-gray-500 mt-1">Penjelasan lengkap seluruh menu, tombol, dan ikon yang ada di aplikasi MY SBQ.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Menu Navigasi Utama -->
+                <div class="bg-white rounded-xl shadow-sm p-5 border-t-4 border-indigo-500">
+                    <h3 class="font-bold text-lg text-gray-800 mb-4 flex items-center"><i class="fa-solid fa-compass text-indigo-500 mr-2"></i>Menu Utama & Peran Akun</h3>
+                    <ul class="space-y-3 text-sm text-gray-600">
+                        <li class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-chart-pie"></i></span>
+                            <div><b class="text-gray-800">Dashboard:</b> Ringkasan jumlah santri (Total, Hadir, Izin/Sakit, Alpa), filter per kelas, dan kartu progres dengan <b>Bintang Mingguan</b> (Senin–Jumat: 1⭐ per hari hadir, hangus jika ada Izin/Sakit/Alpa selain status sementara hari ini).</div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-gray-100 text-gray-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-pen"></i></span>
+                            <div><b class="text-gray-800">Edit Lembaga (Admin):</b> Mengubah nama lembaga yang tampil di Dashboard dan judul kuitansi SPP.</div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-user-check"></i></span>
+                            <div><b class="text-gray-800">Pilih Bendahara / Aktifkan Ustadz (Admin):</b> Menunjuk ustadz sebagai Bendahara SPP atau mengaktifkan akun ustadz baru yang baru mendaftar.</div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-umbrella-beach"></i></span>
+                            <div><b class="text-gray-800">Mode Libur (Semua Role):</b> Menghentikan sementara Auto-Alpa, Scan Absen, dan Hadir Semua saat libur semester atau tanggal merah agar tidak terhitung Alpa.</div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-red-100 text-red-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-right-from-bracket"></i></span>
+                            <div><b class="text-gray-800">Keluar:</b> Keluar (logout) dari akun yang sedang login.</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Absensi & Data Santri -->
+                <div class="bg-white rounded-xl shadow-sm p-5 border-t-4 border-green-500">
+                    <h3 class="font-bold text-lg text-gray-800 mb-4 flex items-center"><i class="fa-solid fa-users text-green-600 mr-2"></i>Data Santri & Absensi</h3>
+                    <ul class="space-y-3 text-sm text-gray-600">
+                        <li class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-green-100 text-green-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-qrcode"></i></span>
+                            <div><b class="text-gray-800">Scan Absen:</b> Membuka kamera untuk scan Barcode/QR ID Card santri (aktif Senin–Jumat; ada jeda 2 menit per santri agar tidak tercatat ganda).</div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-check-double"></i></span>
+                            <div><b class="text-gray-800">Hadir Semua:</b> Menandai semua santri yang belum absen/Alpa di kelas terpilih sebagai <b>Hadir</b> sekaligus (santri Izin/Sakit tidak diubah).</div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-plus"></i></span>
+                            <div><b class="text-gray-800">Tambah Santri:</b> Menambahkan data santri baru ke kelas yang dipilih.</div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-print"></i></span>
+                            <div><b class="text-gray-800">Barcode Massal:</b> Muncul saat filter diarahkan ke 1 kelas tertentu untuk mencetak kartu barcode semua santri di kelas tersebut dalam PDF.</div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-yellow-100 text-yellow-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                            <div><b class="text-gray-800">Otomatisasi Hadir/Tidak Hadir:</b> Jika santri tidak hadir (Izin/Sakit/Alpa), kolom Surah, Ayat, dan Halaman Jilid otomatis kosong (Nama Jilid tetap tampil). Saat hadir lagi, isian terakhir saat hadir otomatis muncul kembali.</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Ikon Aksi per Santri -->
+                <div class="bg-white rounded-xl shadow-sm p-5 border-t-4 border-amber-500">
+                    <h3 class="font-bold text-lg text-gray-800 mb-4 flex items-center"><i class="fa-solid fa-sliders text-amber-600 mr-2"></i>Ikon Aksi di Tabel Santri</h3>
+                    <ul class="space-y-3 text-sm text-gray-600">
+                        <li class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-wallet"></i></span>
+                            <div><b class="text-gray-800">SPP & Infaq:</b> Membuka Kartu Kontrol SPP 12 bulan (hijau = Lunas, merah = Nunggak, abu = Belum), mencatat/mengedit/menghapus pembayaran, cetak kuitansi (<i class="fa-solid fa-file-invoice text-amber-600"></i>), serta verifikasi terima uang oleh Bendahara (<i class="fa-solid fa-hourglass-half text-red-500"></i> / <i class="fa-solid fa-check-double text-indigo-600"></i>).</div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-gray-100 text-gray-800 flex items-center justify-center shrink-0"><i class="fa-solid fa-barcode"></i></span>
+                            <div><b class="text-gray-800">Lihat Barcode:</b> Menampilkan dan mencetak ID Card Barcode satuan milik santri.</div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-green-100 text-green-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-clock-rotate-left"></i></span>
+                            <div><b class="text-gray-800">Riwayat Ngaji:</b> Melihat daftar riwayat kehadiran, hafalan, jilid, nilai, dan catatan santri dari waktu ke waktu.</div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-red-100 text-red-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-file-pdf"></i></span>
+                            <div><b class="text-gray-800">Cetak Rapor:</b> Mengunduh/membuka laporan PDF progres ngaji khusus santri tersebut.</div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-pen-to-square"></i></span>
+                            <div><b class="text-gray-800">Edit Progres:</b> Memperbarui kelas, status kehadiran, posisi jilid/halaman, hafalan surah/ayat, nilai, dan catatan santri.</div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-red-50 text-red-500 flex items-center justify-center shrink-0"><i class="fa-solid fa-trash"></i></span>
+                            <div><b class="text-gray-800">Hapus Santri:</b> Menghapus data santri secara permanen (khusus ustadz kelas terkait).</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kelas, Jurnal & Rekap -->
+                <div class="bg-white rounded-xl shadow-sm p-5 border-t-4 border-purple-500">
+                    <h3 class="font-bold text-lg text-gray-800 mb-4 flex items-center"><i class="fa-solid fa-file-lines text-purple-600 mr-2"></i>Menu Kelas, Jurnal & Rekap</h3>
+                    <ul class="space-y-3 text-sm text-gray-600">
+                        <li class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-chalkboard-user"></i></span>
+                            <div><b class="text-gray-800">Kelas:</b> Melihat daftar santri dikelompokkan per rombel beserta tombol <i class="fa-solid fa-file-pdf text-red-500"></i> <b>Cetak</b> daftar santri kelas.</div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-money-bill-wave"></i></span>
+                            <div><b class="text-gray-800">Rekap Keuangan:</b> Total kas masuk SPP & Infaq di rentang tanggal terpilih lengkap dengan status verifikasi Bendahara.</div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-book-journal-whills"></i></span>
+                            <div><b class="text-gray-800">Jurnal Kelas Harian:</b> Mencatat Tadarus, Murojaah, dan Materi pembelajaran per tanggal untuk setiap kelas.</div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-calculator"></i></span>
+                            <div><b class="text-gray-800">Rekapitulasi Absensi (H/S/I/A):</b> Hitungan total Hadir, Sakit, Izin, dan Alpa per rentang tanggal, per semester (Ganjil/Genap), atau semua waktu.</div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-red-100 text-red-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-file-pdf"></i></span>
+                            <div><b class="text-gray-800">Ekspor PDF Rekap:</b> Mencetak laporan absensi H/S/I/A, jurnal harian, dan progres ngaji santri dalam satu dokumen PDF.</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
     </main>
 
     <!-- Modal Form (Tambah/Edit Santri) -->
@@ -317,8 +457,9 @@
                     <input type="text" id="form-nama" class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500" required>
                 </div>
                 <div class="mb-4">
-                    <label class="block text-sm font-bold text-gray-700 mb-1">Kelas / Rombel (Bisa Pindah Kelas)</label>
-                    <select id="form-kelas" class="w-full px-3 py-2 border rounded-lg bg-white focus:ring-2 focus:ring-indigo-500" required></select>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">Kelas / Rombel (Bisa Pilih atau Ketik Baru)</label>
+                    <input type="text" id="form-kelas" list="form-kelas-list" class="w-full px-3 py-2 border rounded-lg bg-white focus:ring-2 focus:ring-indigo-500" placeholder="Cth: Kelas Madinah" required>
+                    <datalist id="form-kelas-list"></datalist>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                     <div>
@@ -421,7 +562,7 @@
                 <div id="spp-kartu-kontrol-wrap" class="mb-5 bg-white p-4 rounded-xl border border-amber-200 shadow-sm">
                     <div class="flex justify-between items-center mb-2.5">
                         <span class="text-xs font-bold text-gray-800 flex items-center">
-                            <i class="fa-solid fa-calendar-check text-amber-500 mr-1.5"></i> Kartu Kontrol SPP (Tahun Berjalan)
+                            <i class="fa-solid fa-calendar-check text-amber-500 mr-1.5"></i> Kartu Kontrol SPP (<span id="spp-kartu-kontrol-tahun">Tahun Berjalan</span>)
                         </span>
                         <span id="spp-tunggakan-info" class="text-[11px] font-bold px-2 py-0.5 rounded bg-red-100 text-red-600 hidden"></span>
                     </div>
@@ -452,22 +593,28 @@
                                     <option value="Uang Gedung/Pendaftaran">Uang Gedung / Pendaftaran</option>
                                 </select>
                             </div>
-                            <div id="div-spp-bulan">
-                                <label class="block text-xs font-bold text-gray-700 mb-1">Untuk Bulan</label>
-                                <select id="spp-bulan" class="w-full px-3 py-1.5 border rounded-lg text-sm bg-white focus:ring-2 focus:ring-amber-500">
-                                    <option value="Januari">Januari</option>
-                                    <option value="Februari">Februari</option>
-                                    <option value="Maret">Maret</option>
-                                    <option value="April">April</option>
-                                    <option value="Mei">Mei</option>
-                                    <option value="Juni">Juni</option>
-                                    <option value="Juli">Juli</option>
-                                    <option value="Agustus">Agustus</option>
-                                    <option value="September">September</option>
-                                    <option value="Oktober">Oktober</option>
-                                    <option value="November">November</option>
-                                    <option value="Desember">Desember</option>
-                                </select>
+                            <div id="div-spp-bulan" class="grid grid-cols-3 gap-2">
+                                <div class="col-span-2">
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Untuk Bulan</label>
+                                    <select id="spp-bulan" class="w-full px-3 py-1.5 border rounded-lg text-sm bg-white focus:ring-2 focus:ring-amber-500">
+                                        <option value="Januari">Januari</option>
+                                        <option value="Februari">Februari</option>
+                                        <option value="Maret">Maret</option>
+                                        <option value="April">April</option>
+                                        <option value="Mei">Mei</option>
+                                        <option value="Juni">Juni</option>
+                                        <option value="Juli">Juli</option>
+                                        <option value="Agustus">Agustus</option>
+                                        <option value="September">September</option>
+                                        <option value="Oktober">Oktober</option>
+                                        <option value="November">November</option>
+                                        <option value="Desember">Desember</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Tahun</label>
+                                    <input type="number" id="spp-tahun" min="2020" max="2099" class="w-full px-2 py-1.5 border rounded-lg text-sm bg-white focus:ring-2 focus:ring-amber-500">
+                                </div>
                             </div>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -663,11 +810,11 @@
         };
 
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collection, onSnapshot, doc, setDoc, deleteDoc, getDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, collection, onSnapshot, doc, setDoc, deleteDoc, getDoc, getDocs, writeBatch, runTransaction, query, where } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
         import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
         let db, auth;
-        let unsubUsers = null, unsubJurnal = null, unsubSantri = null;
+        let unsubUsers = null, unsubLembaga = null, unsubLibur = null, unsubJurnal = null, unsubSantri = null;
         let currentUserRole = 'ustadz'; 
         let currentUserClasses = ['Semua']; 
         let currentUserIsBendahara = false;
@@ -675,6 +822,7 @@
         let currentLembagaName = 'Aplikasi Progres Santri';
         let currentUserId = '';
         let usersList = [];
+        let isHolidayMode = false;
 
         if (!is_preview) {
             const app = initializeApp(firebaseConfig);
@@ -687,6 +835,9 @@
         let classesSet = new Set();
         let pengajarMap = {};
         let semesterFilterMap = {};
+        let filtersInitialized = false;
+        let lastAutoAlpaDate = '';
+        let isRegistering = false;
         
         let authMode = 'login'; 
         
@@ -728,11 +879,6 @@
                 document.getElementById('auth-btn').innerText = 'Masuk';
                 document.getElementById('toggle-auth-text').innerText = 'Belum punya akun? Daftar di sini';
             }
-        };
-
-        window.toggleMobileMenu = () => {
-            const m = document.getElementById('mobile-menu');
-            if (m) m.classList.toggle('hidden');
         };
 
         // Shrink Floating Pill Navbar on Scroll (Desktop)
@@ -789,15 +935,100 @@
             return escHTML(String(str ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
         }
 
+        function hasProgressVal(v) {
+            return Boolean(v && String(v).trim() !== '' && String(v).trim() !== '-');
+        }
+
+        function getLastProgress(s) {
+            if (!s) return { surah: '-', ayat: '-', halaman: '-', jilid: '-' };
+            const list = s.riwayat || [];
+            for (let i = 0; i < list.length; i++) {
+                const r = list[i];
+                if ((r.kehadiran === 'Hadir' || !r.kehadiran) && (hasProgressVal(r.surah) || hasProgressVal(r.ayat) || hasProgressVal(r.halaman))) {
+                    return {
+                        surah: hasProgressVal(r.surah) ? r.surah : '-',
+                        ayat: hasProgressVal(r.ayat) ? r.ayat : '-',
+                        halaman: hasProgressVal(r.halaman) ? r.halaman : '-',
+                        jilid: hasProgressVal(r.jilid) ? r.jilid : (s.jilid || '-')
+                    };
+                }
+            }
+            if (s.lastProgress && (hasProgressVal(s.lastProgress.surah) || hasProgressVal(s.lastProgress.ayat) || hasProgressVal(s.lastProgress.halaman))) {
+                return {
+                    surah: hasProgressVal(s.lastProgress.surah) ? s.lastProgress.surah : '-',
+                    ayat: hasProgressVal(s.lastProgress.ayat) ? s.lastProgress.ayat : '-',
+                    halaman: hasProgressVal(s.lastProgress.halaman) ? s.lastProgress.halaman : '-',
+                    jilid: s.jilid || '-'
+                };
+            }
+            return {
+                surah: (s.kehadiran === 'Hadir' && hasProgressVal(s.surah)) ? s.surah : '-',
+                ayat: (s.kehadiran === 'Hadir' && hasProgressVal(s.ayat)) ? s.ayat : '-',
+                halaman: (s.kehadiran === 'Hadir' && hasProgressVal(s.halaman)) ? s.halaman : '-',
+                jilid: s.jilid || '-'
+            };
+        }
+
+        function getDisplayNgaji(item) {
+            const isHadir = item && item.kehadiran === 'Hadir';
+            return {
+                jilid: (item && item.jilid) || '-',
+                halaman: isHadir ? ((item && item.halaman) || '-') : '-',
+                surah: isHadir ? ((item && item.surah) || '-') : '-',
+                ayat: isHadir ? ((item && item.ayat) || '-') : '-'
+            };
+        }
+
+        function getTodayKehadiran(s, todayStr = getLocalDateStr(), refDate = new Date(), holidayMode = isHolidayMode) {
+            if (!s) return '-';
+            const todayEntry = (s.riwayat || []).find(r => r.timestamp && getLocalDateStr(r.timestamp) === todayStr);
+            if (todayEntry) return todayEntry.kehadiran || 'Alpa';
+            const day = refDate.getDay();
+            if (holidayMode || day === 0 || day === 6) return s.kehadiran || '-';
+            return 'Alpa';
+        }
+
+        function canManageKelas(kelas) {
+            return currentUserRole === 'ustadz' && (currentUserClasses.includes('Semua') || currentUserClasses.includes(kelas));
+        }
+
+        function getSemesterRange(chosenSemester, tglMulai, tglAkhir, currYear = new Date().getFullYear()) {
+            if (chosenSemester === 'ganjil') return { start: `${currYear}-07-01`, end: `${currYear}-12-31`, label: `Semester Ganjil ${currYear} (1 Jul s/d 31 Des)`, shortLabel: `Semester Ganjil ${currYear}` };
+            if (chosenSemester === 'genap') return { start: `${currYear}-01-01`, end: `${currYear}-06-30`, label: `Semester Genap ${currYear} (1 Jan s/d 30 Jun)`, shortLabel: `Semester Genap ${currYear}` };
+            if (chosenSemester === 'ganjil_prev') return { start: `${currYear - 1}-07-01`, end: `${currYear - 1}-12-31`, label: `Semester Ganjil ${currYear - 1} (Tahun Lalu)`, shortLabel: `Semester Ganjil ${currYear - 1}` };
+            if (chosenSemester === 'semua') return { start: '2000-01-01', end: '2099-12-31', label: `Semua Waktu (Total Keseluruhan)`, shortLabel: `Semua Waktu` };
+            return { start: tglMulai, end: tglAkhir, label: `Sesuai Rentang Tanggal (${tglMulai} s/d ${tglAkhir})`, shortLabel: `(${tglMulai} s/d ${tglAkhir})` };
+        }
+
+        async function mutateSantriPembayaran(santriId, updater) {
+            const s = dataStore.find(x => x.id === santriId);
+            if (!s) return null;
+            if (is_preview) {
+                const nextList = updater(s.pembayaran || []);
+                s.pembayaran = nextList;
+                return nextList;
+            }
+            const ref = doc(db, "santri", santriId);
+            const nextList = await runTransaction(db, async (tx) => {
+                const snap = await tx.get(ref);
+                const latest = snap.exists() ? (snap.data().pembayaran || []) : (s.pembayaran || []);
+                const updated = updater(latest);
+                tx.set(ref, { pembayaran: updated }, { merge: true });
+                return updated;
+            });
+            s.pembayaran = nextList;
+            return nextList;
+        }
+
         function isSPPPaidForYear(p, yearStr) {
             if (p.jenis !== 'SPP') return false;
             if (p.tahun) return String(p.tahun) === yearStr;
             return !p.tanggal || p.tanggal.startsWith(yearStr);
         }
 
-        function getStars(riwayat) {
+        function getStars(riwayat, refDate = new Date()) {
             if(!riwayat || riwayat.length === 0) return '<span class="text-xs text-gray-400 italic">Belum ada bintang</span>';
-            let curr = new Date();
+            let curr = new Date(refDate);
             let first = curr.getDate() - curr.getDay() + (curr.getDay() === 0 ? -6 : 1); 
             let monday = new Date(curr);
             monday.setDate(first);
@@ -807,7 +1038,7 @@
             sunday.setDate(monday.getDate() + 6);
             sunday.setHours(23,59,59,999);
             
-            const todayStr = getLocalDateStr();
+            const todayStr = getLocalDateStr(curr);
             const dayMap = {};
 
             // Kelompokkan status per tanggal unik (selalu ambil timestamp terbaru di hari tsb)
@@ -913,41 +1144,45 @@
                 let firstClass = currentUserClasses.find(c => c !== 'Semua');
                 if (firstClass) defaultKelas = firstClass;
             }
-            
-            filterTabel.value = classesSet.has(valTabel) ? valTabel : defaultKelas;
-            filterRekap.value = classesSet.has(valRekap) ? valRekap : defaultKelas;
-            filterDash.value = classesSet.has(valDash) ? valDash : defaultKelas;
+
+            const pickFilter = (prev) => {
+                if (!filtersInitialized) return defaultKelas;
+                return (prev === 'Semua' || classesSet.has(prev)) ? prev : defaultKelas;
+            };
+            filterTabel.value = pickFilter(valTabel);
+            filterRekap.value = pickFilter(valRekap);
+            filterDash.value = pickFilter(valDash);
+            filtersInitialized = true;
         }
 
         // --- AUTO ALPA HARI KERJA (Bloker Akhir Pekan) ---
         let isAutoAlpaRunning = false;
         async function runAutoAlpa() {
-            if (isAutoAlpaRunning) return;
+            if (isAutoAlpaRunning || isHolidayMode) return;
             const today = new Date();
             const dayOfWeek = today.getDay();
-            
-            if (dayOfWeek === 0 || dayOfWeek === 6) {
-                return; 
-            }
+            if (dayOfWeek === 0 || dayOfWeek === 6) return;
 
             const tDateStr = getLocalDateStr(today);
+            if (lastAutoAlpaDate === tDateStr) return;
+
             let needsUpdate = false;
             isAutoAlpaRunning = true;
 
             try {
-                const batch = !is_preview ? writeBatch(db) : null;
+                let batch = !is_preview ? writeBatch(db) : null;
                 let batchCount = 0;
 
                 for (let i = 0; i < dataStore.length; i++) {
                     let s = dataStore[i];
                     if (!s.riwayat) s.riwayat = [];
-                    
+
                     let hasToday = s.riwayat.some(r => r.timestamp && getLocalDateStr(r.timestamp) === tDateStr);
-                    
                     if (!hasToday) {
+                        const prevProgress = getLastProgress(s);
                         const newData = {
                             kehadiran: 'Alpa',
-                            jilid: s.jilid || '-', halaman: s.halaman || '-', surah: s.surah || '-', ayat: s.ayat || '-',
+                            jilid: s.jilid || '-', halaman: '-', surah: '-', ayat: '-',
                             nilaiHafalan: '-', nilaiJilid: '-', catatan: 'Belum Scan Absen',
                             timestamp: today.toISOString()
                         };
@@ -955,15 +1190,24 @@
                         if (is_preview) {
                             s.riwayat.unshift(newData);
                             s.kehadiran = 'Alpa';
+                            s.halaman = '-'; s.surah = '-'; s.ayat = '-';
+                            s.lastProgress = prevProgress;
                             needsUpdate = true;
-                        } else {
-                            const canManageStudent = currentUserRole === 'ustadz' && (currentUserClasses.includes('Semua') || currentUserClasses.includes(s.kelas));
-                            if (canManageStudent) {
-                                let riwayatBaru = [newData, ...s.riwayat];
-                                s.riwayat = riwayatBaru;
-                                s.kehadiran = 'Alpa';
-                                batch.set(doc(db, "santri", s.id), { kehadiran: 'Alpa', riwayat: riwayatBaru }, { merge: true });
-                                batchCount++;
+                        } else if (canManageKelas(s.kelas)) {
+                            let riwayatBaru = [newData, ...s.riwayat];
+                            s.riwayat = riwayatBaru;
+                            s.kehadiran = 'Alpa';
+                            s.halaman = '-'; s.surah = '-'; s.ayat = '-';
+                            s.lastProgress = prevProgress;
+                            batch.set(doc(db, "santri", s.id), {
+                                kehadiran: 'Alpa', halaman: '-', surah: '-', ayat: '-',
+                                lastProgress: prevProgress, riwayat: riwayatBaru
+                            }, { merge: true });
+                            batchCount++;
+                            if (batchCount >= 450) {
+                                await batch.commit();
+                                batch = writeBatch(db);
+                                batchCount = 0;
                             }
                         }
                     }
@@ -971,6 +1215,7 @@
                 if (batch && batchCount > 0) {
                     await batch.commit();
                 }
+                lastAutoAlpaDate = tDateStr;
             } catch (e) {
                 console.error(e);
             } finally {
@@ -984,6 +1229,7 @@
             
             const btnTambah = document.getElementById('btn-tambah-santri');
             const btnScan = document.getElementById('btn-scan-absen');
+            const btnHadirSemua = document.getElementById('btn-hadir-semua');
             const btnMassBarcode = document.getElementById('btn-mass-barcode');
             const filterTabelVal = document.getElementById('filter-kelas-tabel').value;
 
@@ -991,19 +1237,37 @@
                 btnTambah.style.display = currentUserRole === 'admin' ? 'none' : 'block';
             }
             
+            const isWeekend = new Date().getDay() === 0 || new Date().getDay() === 6;
+            const isLibur = isWeekend || isHolidayMode;
+
+            const btnLibur = document.getElementById('btn-mode-libur');
+            const bannerLibur = document.getElementById('dash-libur-banner');
+            if (btnLibur) {
+                btnLibur.className = isHolidayMode
+                    ? 'bg-rose-600 text-white border border-rose-700 px-2.5 py-1 rounded text-xs font-bold hover:bg-rose-700 transition shadow-sm'
+                    : 'bg-gray-100 text-gray-700 border border-gray-300 px-2.5 py-1 rounded text-xs font-bold hover:bg-gray-200 transition';
+                btnLibur.innerHTML = `<i class="fa-solid fa-umbrella-beach mr-1"></i> Mode Libur: ${isHolidayMode ? 'AKTIF' : 'OFF'}`;
+            }
+            if (bannerLibur) bannerLibur.classList.toggle('hidden', !isHolidayMode);
+
+            if (btnHadirSemua) {
+                btnHadirSemua.style.display = (currentUserRole === 'admin' || isLibur) ? 'none' : 'block';
+            }
+
             // TOMBOL SCAN ABSEN
             if(btnScan) {
                 if(currentUserRole === 'admin') {
                     btnScan.style.display = 'none';
                 } else {
                     btnScan.style.display = 'block';
-                    const isWeekend = new Date().getDay() === 0 || new Date().getDay() === 6;
-                    if (isWeekend) {
+                    if (isLibur) {
                         btnScan.disabled = true;
                         btnScan.classList.replace('bg-green-600', 'bg-gray-400');
                         btnScan.classList.replace('hover:bg-green-700', 'hover:bg-gray-400');
                         btnScan.classList.add('cursor-not-allowed');
-                        btnScan.innerHTML = '<i class="fa-solid fa-lock mr-1"></i> Libur (Akhir Pekan)';
+                        btnScan.innerHTML = isHolidayMode
+                            ? '<i class="fa-solid fa-umbrella-beach mr-1"></i> Libur (Mode Libur)'
+                            : '<i class="fa-solid fa-lock mr-1"></i> Libur (Akhir Pekan)';
                         btnScan.onclick = null;
                     } else {
                         btnScan.disabled = false;
@@ -1025,6 +1289,8 @@
             }
 
             document.getElementById('dash-title').innerText = currentLembagaName;
+            const dashPengajarEl = document.getElementById('dash-pengajar-nama');
+            if (dashPengajarEl) dashPengajarEl.innerText = currentUserName || 'Pengajar';
             const btnEditLembaga = document.getElementById('btn-edit-lembaga');
             if(btnEditLembaga) btnEditLembaga.style.display = currentUserRole === 'admin' ? 'inline-block' : 'none';
             const btnBendahara = document.getElementById('btn-kelola-bendahara');
@@ -1034,34 +1300,34 @@
             let had = 0, iz = 0, alp = 0;
             const dashCards = document.getElementById('dashboard-cards');
             const dashFilter = document.getElementById('filter-kelas-dash').value;
-            dashCards.innerHTML = '';
-            
             let filteredDash = dataStore.filter(s => dashFilter === "Semua" || s.kelas === dashFilter);
-            
-            filteredDash.forEach(s => {
-                if(s.kehadiran === 'Hadir') had++;
-                else if(s.kehadiran === 'Izin' || s.kehadiran === 'Sakit') iz++;
-                else if(s.kehadiran === 'Alpa') alp++;
 
-                dashCards.innerHTML += `
-                    <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 ${s.kehadiran === 'Hadir' ? 'border-green-500' : (s.kehadiran === 'Alpa' ? 'border-red-500' : 'border-yellow-500')}">
+            dashCards.innerHTML = filteredDash.map(s => {
+                const statusHariIni = getTodayKehadiran(s);
+                if(statusHariIni === 'Hadir') had++;
+                else if(statusHariIni === 'Izin' || statusHariIni === 'Sakit') iz++;
+                else if(statusHariIni === 'Alpa') alp++;
+
+                const disp = getDisplayNgaji({ ...s, kehadiran: statusHariIni });
+                return `
+                    <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 ${statusHariIni === 'Hadir' ? 'border-green-500' : (statusHariIni === 'Alpa' ? 'border-red-500' : 'border-yellow-500')}">
                         <div class="flex justify-between items-start mb-2">
                             <div>
                                 <h4 class="font-bold text-gray-800">${escHTML(s.nama)}</h4>
                                 <p class="text-xs text-gray-500">${escHTML(s.kelas || '-')}</p>
                             </div>
-                            ${getStatusBadge(s.kehadiran)}
+                            ${getStatusBadge(statusHariIni)}
                         </div>
                         <div class="mb-2">Bintang Sen-Jum: ${getStars(s.riwayat)}</div>
                         <div class="text-sm text-gray-600 space-y-1">
-                            <p><i class="fa-solid fa-book-open text-indigo-400 mr-2"></i>${escHTML(s.jilid)} - Hal ${escHTML(s.halaman)}</p>
-                            <p><i class="fa-solid fa-headphones text-indigo-400 mr-2"></i>${escHTML(s.surah)} (Ayat ${escHTML(s.ayat)})</p>
+                            <p><i class="fa-solid fa-book-open text-indigo-400 mr-2"></i>${escHTML(disp.jilid)}${statusHariIni === 'Hadir' ? ` - Hal ${escHTML(disp.halaman)}` : ''}</p>
+                            <p><i class="fa-solid fa-headphones text-indigo-400 mr-2"></i>${statusHariIni === 'Hadir' ? `${escHTML(disp.surah)} (Ayat ${escHTML(disp.ayat)})` : '-'}</p>
                             <p><i class="fa-solid fa-money-bill-wave text-amber-500 mr-2"></i>${getSPPBadge(s.pembayaran)}</p>
                         </div>
                     </div>
                 `;
-            });
-            
+            }).join('');
+
             document.getElementById('dash-total').innerText = filteredDash.length;
             document.getElementById('dash-hadir').innerText = had;
             document.getElementById('dash-izin').innerText = iz;
@@ -1070,19 +1336,16 @@
             // 2. Data Santri Table
             const tbody = document.getElementById('santri-tbody');
             const selectedClass = document.getElementById('filter-kelas-tabel').value;
-            tbody.innerHTML = '';
-            
-            dataStore.filter(s => selectedClass === "Semua" || s.kelas === selectedClass).forEach(s => {
+
+            tbody.innerHTML = dataStore.filter(s => selectedClass === "Semua" || s.kelas === selectedClass).map(s => {
                 let actionButtons = `
                     <button onclick="openSPPModal('${escQuotes(s.id)}')" class="text-amber-500 hover:text-amber-700 px-1" title="SPP / Infaq"><i class="fa-solid fa-wallet"></i></button>
                     <button onclick="showBarcode('${escQuotes(s.id)}', '${escQuotes(s.nama)}')" class="text-gray-700 hover:text-black px-1" title="Lihat Barcode"><i class="fa-solid fa-barcode"></i></button>
                     <button onclick="showHistory('${escQuotes(s.id)}')" class="text-green-500 hover:text-green-700 px-1" title="Riwayat"><i class="fa-solid fa-clock-rotate-left"></i></button>
                     <button onclick="exportRapor('${escQuotes(s.id)}')" class="text-red-500 hover:text-red-700 px-1" title="Cetak Rapor"><i class="fa-solid fa-file-pdf"></i></button>
                 `;
-                
-                const canManage = currentUserRole === 'ustadz' && (currentUserClasses.includes('Semua') || currentUserClasses.includes(s.kelas));
-                
-                if(canManage) {
+
+                if (canManageKelas(s.kelas)) {
                     actionButtons += `
                         <button onclick="editSantri('${escQuotes(s.id)}')" class="text-blue-500 hover:text-blue-700 px-1" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
                         <button onclick="deleteSantri('${escQuotes(s.id)}')" class="text-red-300 hover:text-red-600 px-1" title="Hapus"><i class="fa-solid fa-trash"></i></button>
@@ -1092,8 +1355,16 @@
                 let namaWaliKelas = pengajarMap[s.kelas] || '-';
                 let badgeHafalan = getKetBadge(s.nilaiHafalan || s.keterangan);
                 let badgeJilid = getKetBadge(s.nilaiJilid || s.keterangan);
+                const statusHariIni = getTodayKehadiran(s);
+                const disp = getDisplayNgaji({ ...s, kehadiran: statusHariIni });
+                const hafalanCell = statusHariIni === 'Hadir'
+                    ? `${escHTML(disp.surah)} <br><span class="text-gray-500 text-[11px]">(Ayat ${escHTML(disp.ayat)})</span>`
+                    : `<span class="text-gray-400">-</span>`;
+                const jilidCell = statusHariIni === 'Hadir'
+                    ? `${escHTML(disp.jilid)} <br><span class="text-gray-500 text-[11px]">(Hal ${escHTML(disp.halaman)})</span>`
+                    : `${escHTML(disp.jilid)} <br><span class="text-gray-400 text-[11px]">(Hal -)</span>`;
 
-                tbody.innerHTML += `
+                return `
                     <tr class="border-b hover:bg-gray-50">
                         <td class="p-4 whitespace-nowrap">
                             <div class="font-bold text-gray-800">${escHTML(s.nama)}</div>
@@ -1103,10 +1374,10 @@
                             <div class="font-medium text-gray-800">${escHTML(s.kelas || '-')}</div>
                             <div class="text-xs text-indigo-600 font-bold mt-0.5"><i class="fa-solid fa-user-tie mr-1"></i> ${escHTML(namaWaliKelas)}</div>
                         </td>
-                        <td class="p-4 whitespace-nowrap">${getStatusBadge(s.kehadiran)}</td>
+                        <td class="p-4 whitespace-nowrap">${getStatusBadge(statusHariIni)}</td>
                         <td class="p-4 whitespace-nowrap">${getSPPBadge(s.pembayaran)}</td>
-                        <td class="p-4 whitespace-nowrap">${escHTML(s.surah)} <br><span class="text-gray-500 text-[11px]">(Ayat ${escHTML(s.ayat)})</span></td>
-                        <td class="p-4 whitespace-nowrap">${escHTML(s.jilid)} <br><span class="text-gray-500 text-[11px]">(Hal ${escHTML(s.halaman)})</span></td>
+                        <td class="p-4 whitespace-nowrap">${hafalanCell}</td>
+                        <td class="p-4 whitespace-nowrap">${jilidCell}</td>
                         <td class="p-4 whitespace-nowrap">
                             <div class="mb-1 flex items-center space-x-1"><span class="text-[10px] text-gray-400 w-6">Haf:</span> ${badgeHafalan}</div>
                             <div class="flex items-center space-x-1"><span class="text-[10px] text-gray-400 w-6">Jld:</span> ${badgeJilid}</div>
@@ -1119,14 +1390,13 @@
                         </td>
                     </tr>
                 `;
-            });
+            }).join('');
 
             // 3. Menu Kelas
             const kelasCont = document.getElementById('kelas-container');
-            kelasCont.innerHTML = '';
-            Array.from(classesSet).sort().forEach(cls => {
+            kelasCont.innerHTML = Array.from(classesSet).sort().map(cls => {
                 const murid = dataStore.filter(s => s.kelas === cls);
-                kelasCont.innerHTML += `
+                return `
                     <div class="bg-white rounded-xl shadow p-5 border-t-4 ${currentUserClasses.includes(cls) ? 'border-indigo-500' : 'border-gray-200'}">
                         <div class="flex justify-between items-center mb-4 border-b pb-2">
                             <h3 class="font-bold text-lg text-indigo-700">${escHTML(cls)}</h3>
@@ -1134,11 +1404,11 @@
                         </div>
                         <p class="text-sm text-gray-500 mb-3"><i class="fa-solid fa-users mr-2"></i>Total: ${murid.length} Santri</p>
                         <ul class="text-sm space-y-2">
-                            ${murid.map(m => `<li class="flex justify-between"><span>${escHTML(m.nama)}</span> ${getStatusBadge(m.kehadiran)}</li>`).join('')}
+                            ${murid.map(m => `<li class="flex justify-between"><span>${escHTML(m.nama)}</span> ${getStatusBadge(getTodayKehadiran(m))}</li>`).join('')}
                         </ul>
                     </div>
                 `;
-            });
+            }).join('');
         }
 
         document.getElementById('filter-kelas-tabel').addEventListener('change', renderAll);
@@ -1168,19 +1438,24 @@
         function renderKartuKontrol(s) {
             const wrap = document.getElementById('spp-matrix-bulan');
             const tunggakanInfo = document.getElementById('spp-tunggakan-info');
+            const labelTahun = document.getElementById('spp-kartu-kontrol-tahun');
             if (!wrap) return getBulanIniNama();
-            wrap.innerHTML = '';
 
-            const currYearStr = String(new Date().getFullYear());
-            const paidMonths = new Set((s.pembayaran || []).filter(p => isSPPPaidForYear(p, currYearStr)).map(p => p.bulan));
-            const currMonthIdx = new Date().getMonth();
+            const now = new Date();
+            const nowYear = now.getFullYear();
+            const yearInput = document.getElementById('spp-tahun');
+            const targetYear = (yearInput && yearInput.value) ? Number(yearInput.value) : nowYear;
+            const targetYearStr = String(targetYear);
+            if (labelTahun) labelTahun.innerText = `Tahun ${targetYearStr}`;
+
+            const paidMonths = new Set((s.pembayaran || []).filter(p => isSPPPaidForYear(p, targetYearStr)).map(p => p.bulan));
+            const currMonthIdx = now.getMonth();
             let oldestUnpaid = null;
             let countNunggak = 0;
 
-            NAMA_BULAN.forEach((bulan, idx) => {
+            wrap.innerHTML = NAMA_BULAN.map((bulan, idx) => {
                 const isPaid = paidMonths.has(bulan);
-                const isPastOrCurrent = idx <= currMonthIdx;
-                
+                const isPastOrCurrent = targetYear < nowYear || (targetYear === nowYear && idx <= currMonthIdx);
                 let badgeClass = '';
                 let statusIcon = '';
 
@@ -1199,14 +1474,13 @@
                 }
 
                 const clickAttr = isPaid ? '' : `onclick="selectSPPBulan('${bulan}')"`;
-
-                wrap.innerHTML += `
+                return `
                     <div ${clickAttr} class="border rounded-lg p-2 text-xs transition select-none ${badgeClass}" title="${isPaid ? 'Sudah Lunas' : 'Klik untuk bayar bulan ' + bulan}">
                         <div class="truncate font-semibold">${statusIcon}${bulan.substring(0,3)}</div>
                         <div class="text-[9px] mt-0.5">${isPaid ? 'Lunas' : (isPastOrCurrent ? 'Nunggak' : 'Belum')}</div>
                     </div>
                 `;
-            });
+            }).join('');
 
             if (countNunggak > 0 && oldestUnpaid) {
                 tunggakanInfo.classList.remove('hidden');
@@ -1217,6 +1491,12 @@
 
             return oldestUnpaid || getBulanIniNama();
         }
+
+        document.getElementById('spp-tahun').addEventListener('change', () => {
+            const sid = document.getElementById('spp-santri-id').value;
+            const s = dataStore.find(x => x.id === sid);
+            if (s) renderKartuKontrol(s);
+        });
 
         window.setNominalSPP = (val) => {
             const input = document.getElementById('spp-nominal');
@@ -1232,7 +1512,8 @@
             document.getElementById('btn-cancel-edit-spp-top').classList.add('hidden');
             document.getElementById('btn-cancel-edit-spp-bottom').classList.add('hidden');
             document.getElementById('spp-nominal').value = '100000';
-            document.getElementById('spp-tanggal').valueAsDate = new Date();
+            document.getElementById('spp-tanggal').value = getLocalDateStr();
+            document.getElementById('spp-tahun').value = new Date().getFullYear();
             document.getElementById('spp-catatan').value = '';
             document.getElementById('spp-jenis').value = 'SPP';
             toggleSPPBulan();
@@ -1257,6 +1538,8 @@
             if (p.jenis === 'SPP' && p.bulan && p.bulan !== '-') {
                 document.getElementById('spp-bulan').value = p.bulan;
             }
+            const fallbackYear = p.tanggal ? Number(String(p.tanggal).slice(0, 4)) : new Date().getFullYear();
+            document.getElementById('spp-tahun').value = (p.tahun && p.tahun !== '-') ? p.tahun : fallbackYear;
             document.getElementById('spp-nominal').value = p.nominal;
             document.getElementById('spp-tanggal').value = p.tanggal;
             document.getElementById('spp-catatan').value = p.catatan || '';
@@ -1279,12 +1562,7 @@
             cancelEditSPP();
 
             const formContainer = document.getElementById('spp-form-container');
-            const canManage = currentUserRole === 'ustadz' && (currentUserClasses.includes('Semua') || currentUserClasses.includes(s.kelas));
-            if(!canManage) {
-                formContainer.style.display = 'none';
-            } else {
-                formContainer.style.display = 'block';
-            }
+            formContainer.style.display = canManageKelas(s.kelas) ? 'block' : 'none';
 
             renderSPPTabel(s);
             document.getElementById('modal-spp').classList.remove('hidden');
@@ -1298,20 +1576,18 @@
         function renderSPPTabel(s) {
             renderKartuKontrol(s);
             const tbody = document.getElementById('spp-tbody');
-            tbody.innerHTML = '';
             let total = 0;
 
             const list = s.pembayaran || [];
             if(list.length > 0) {
-                list.forEach((p) => {
+                tbody.innerHTML = list.map((p) => {
                     total += Number(p.nominal || 0);
-                    const dt = new Date(p.tanggal);
-                    const fmtTgl = `${String(dt.getDate()).padStart(2,'0')}/${String(dt.getMonth()+1).padStart(2,'0')}/${dt.getFullYear()}`;
-                    const periodeText = p.jenis === 'SPP' ? `SPP - ${p.bulan}` : p.jenis;
+                    const fmtTgl = formatTglID(p.tanggal);
+                    const tahunSuffix = p.tahun && p.tahun !== '-' ? ` ${p.tahun}` : '';
+                    const periodeText = p.jenis === 'SPP' ? `SPP - ${p.bulan}${tahunSuffix}` : p.jenis;
                     
                     let actionBtns = '';
-                    const canManage = currentUserRole === 'ustadz' && (currentUserClasses.includes('Semua') || currentUserClasses.includes(s.kelas));
-                    if(canManage) {
+                    if(canManageKelas(s.kelas)) {
                         actionBtns = `
                             <button onclick="editSPP('${escQuotes(s.id)}', '${escQuotes(p.id)}')" class="text-blue-500 hover:text-blue-700 px-1" title="Edit Transaksi"><i class="fa-solid fa-pen-to-square"></i></button>
                             <button onclick="deleteSPP('${escQuotes(s.id)}', '${escQuotes(p.id)}')" class="text-red-400 hover:text-red-600 px-1" title="Hapus"><i class="fa-solid fa-trash"></i></button>
@@ -1337,7 +1613,7 @@
                         }
                     }
 
-                    tbody.innerHTML += `
+                    return `
                         <tr class="border-b hover:bg-gray-50">
                             <td class="p-2 whitespace-nowrap">${fmtTgl}</td>
                             <td class="p-2 font-bold text-gray-800 whitespace-nowrap">${escHTML(periodeText)}</td>
@@ -1350,7 +1626,7 @@
                             </td>
                         </tr>
                     `;
-                });
+                }).join('');
             } else {
                 tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-gray-400 italic">Belum ada catatan pembayaran</td></tr>`;
             }
@@ -1366,21 +1642,18 @@
             const s = dataStore.find(x => x.id === santriId);
             if (!s) return;
 
-            const updated = (s.pembayaran || []).map(p => {
-                if (p.id !== paymentId) return p;
-                if (verifiedDate) {
-                    return { ...p, verifiedDate: verifiedDate, verifiedBy: currentUserName || 'Bendahara', verifiedAt: new Date().toISOString() };
-                }
-                const copy = { ...p };
-                delete copy.verifiedDate;
-                delete copy.verifiedBy;
-                delete copy.verifiedAt;
-                return copy;
-            });
-
             try {
-                if (!is_preview) await setDoc(doc(db, "santri", s.id), { pembayaran: updated }, { merge: true });
-                s.pembayaran = updated;
+                await mutateSantriPembayaran(santriId, (list) => list.map(p => {
+                    if (p.id !== paymentId) return p;
+                    if (verifiedDate) {
+                        return { ...p, verifiedDate: verifiedDate, verifiedBy: currentUserName || 'Bendahara', verifiedAt: new Date().toISOString() };
+                    }
+                    const copy = { ...p };
+                    delete copy.verifiedDate;
+                    delete copy.verifiedBy;
+                    delete copy.verifiedAt;
+                    return copy;
+                }));
                 if (!document.getElementById('modal-spp').classList.contains('hidden')) renderSPPTabel(s);
                 renderAll();
                 if (document.getElementById('view-rekap').classList.contains('active')) renderRekap();
@@ -1415,18 +1688,40 @@
                 return;
             }
             container.innerHTML = ustadzList.map(u => {
+                const isPending = u.approved === false;
+                const reqKelas = Array.isArray(u.requestedKelas) ? u.requestedKelas.join(', ') : (u.requestedKelas || '');
                 const kelasStr = Array.isArray(u.kelas) ? u.kelas.join(', ') : (u.kelas || '-');
+                const kelasInfo = isPending ? `Menunggu persetujuan (Minta: ${reqKelas || '-'})` : `Kelas: ${kelasStr || '-'}`;
                 return `
-                    <label class="flex items-center justify-between p-3 rounded-lg border ${u.isBendahara ? 'bg-amber-50 border-amber-300' : 'bg-white border-gray-200'} cursor-pointer hover:bg-gray-50 transition">
-                        <div>
+                    <div class="flex items-center justify-between p-3 rounded-lg border ${isPending ? 'bg-red-50 border-red-200' : (u.isBendahara ? 'bg-amber-50 border-amber-300' : 'bg-white border-gray-200')}">
+                        <div class="pr-2">
                             <div class="font-bold text-sm text-gray-800">${escHTML(u.nama || u.email)}</div>
-                            <div class="text-[11px] text-gray-500">${escHTML(u.email || '')} • Kelas: ${escHTML(kelasStr)}</div>
+                            <div class="text-[11px] ${isPending ? 'text-red-600 font-semibold' : 'text-gray-500'}">${escHTML(u.email || '')} • ${escHTML(kelasInfo)}</div>
                         </div>
-                        <input type="checkbox" ${u.isBendahara ? 'checked' : ''} onchange="toggleBendaharaRole('${escQuotes(u.id)}', this.checked)" class="w-5 h-5 text-amber-600 rounded focus:ring-amber-500 cursor-pointer">
-                    </label>
+                        ${isPending
+                            ? `<button type="button" onclick="approveUstadz('${escQuotes(u.id)}')" class="bg-green-600 text-white px-2.5 py-1 rounded text-xs font-bold hover:bg-green-700 whitespace-nowrap">Aktifkan</button>`
+                            : `<label class="flex items-center space-x-1.5 cursor-pointer text-xs text-amber-800 font-semibold whitespace-nowrap"><input type="checkbox" ${u.isBendahara ? 'checked' : ''} onchange="toggleBendaharaRole('${escQuotes(u.id)}', this.checked)" class="w-4 h-4 text-amber-600 rounded focus:ring-amber-500 cursor-pointer"><span>Bendahara</span></label>`
+                        }
+                    </div>
                 `;
             }).join('');
         }
+
+        window.approveUstadz = async (uid) => {
+            if (currentUserRole !== 'admin') return;
+            const u = usersList.find(x => x.id === uid);
+            if (!u) return;
+            const kelasBaru = Array.isArray(u.requestedKelas) ? u.requestedKelas : (u.kelas || []);
+            try {
+                if (!is_preview) {
+                    await setDoc(doc(db, "users", uid), { approved: true, kelas: kelasBaru }, { merge: true });
+                }
+                u.approved = true;
+                u.kelas = kelasBaru;
+                renderBendaharaList();
+                showToast("Akun ustadz diaktifkan!", "green");
+            } catch(err) { alert(err.message); }
+        };
 
         window.toggleBendaharaRole = async (uid, isChecked) => {
             if (currentUserRole !== 'admin') return;
@@ -1446,33 +1741,29 @@
             const id = document.getElementById('spp-santri-id').value;
             const editId = document.getElementById('spp-edit-id').value;
             const s = dataStore.find(x => x.id === id);
-            if(!s) return;
+            if(!s || !canManageKelas(s.kelas)) return;
 
             const jenis = document.getElementById('spp-jenis').value;
             const bulan = document.getElementById('spp-bulan').value;
+            const tahunInput = Number(document.getElementById('spp-tahun').value);
             const nominal = Number(document.getElementById('spp-nominal').value);
             const tanggal = document.getElementById('spp-tanggal').value;
             const catatan = document.getElementById('spp-catatan').value;
             const penerima = pengajarMap[s.kelas] || (currentUserRole === 'ustadz' ? 'Ustadz Kelas' : 'Bendahara');
+            const tahunBayar = tahunInput || (tanggal ? Number(String(tanggal).slice(0, 4)) : new Date().getFullYear());
 
-            const currYear = new Date().getFullYear();
-
-            // LOGIKA UPDATE / EDIT TRANSAKSI LAMA
             if (editId) {
-                const updatedPembayaran = (s.pembayaran || []).map(p => p.id === editId ? {
-                    ...p,
-                    jenis: jenis,
-                    bulan: jenis === 'SPP' ? bulan : '-',
-                    tahun: jenis === 'SPP' ? (p.tahun || currYear) : '-',
-                    nominal: nominal,
-                    tanggal: tanggal,
-                    catatan: catatan,
-                    updatedAt: new Date().toISOString()
-                } : p);
-
                 try {
-                    if (!is_preview) await setDoc(doc(db, "santri", s.id), { pembayaran: updatedPembayaran }, { merge: true });
-                    s.pembayaran = updatedPembayaran;
+                    await mutateSantriPembayaran(s.id, (list) => list.map(p => p.id === editId ? {
+                        ...p,
+                        jenis: jenis,
+                        bulan: jenis === 'SPP' ? bulan : '-',
+                        tahun: jenis === 'SPP' ? tahunBayar : '-',
+                        nominal: nominal,
+                        tanggal: tanggal,
+                        catatan: catatan,
+                        updatedAt: new Date().toISOString()
+                    } : p));
                     cancelEditSPP();
                     renderSPPTabel(s);
                     renderAll();
@@ -1481,12 +1772,11 @@
                 return;
             }
 
-            // LOGIKA TRANSAKSI BARU
             const newPayment = {
-                id: 'PAY_' + Date.now(),
+                id: 'PAY_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
                 jenis: jenis,
                 bulan: jenis === 'SPP' ? bulan : '-',
-                tahun: jenis === 'SPP' ? currYear : '-',
+                tahun: jenis === 'SPP' ? tahunBayar : '-',
                 nominal: nominal,
                 tanggal: tanggal,
                 catatan: catatan,
@@ -1494,10 +1784,8 @@
                 timestamp: new Date().toISOString()
             };
 
-            const updatedPembayaran = [newPayment, ...(s.pembayaran || [])];
             try {
-                if (!is_preview) await setDoc(doc(db, "santri", s.id), { pembayaran: updatedPembayaran }, { merge: true });
-                s.pembayaran = updatedPembayaran;
+                await mutateSantriPembayaran(s.id, (list) => [newPayment, ...list]);
                 renderSPPTabel(s);
                 const nextMonth = renderKartuKontrol(s);
                 document.getElementById('spp-bulan').value = nextMonth;
@@ -1509,16 +1797,14 @@
         window.deleteSPP = async (santriId, paymentId) => {
             if(!confirm("Yakin ingin menghapus riwayat pembayaran ini?")) return;
             const s = dataStore.find(x => x.id === santriId);
-            if(!s) return;
+            if(!s || !canManageKelas(s.kelas)) return;
 
             if (document.getElementById('spp-edit-id').value === paymentId) {
                 cancelEditSPP();
             }
 
-            const updated = (s.pembayaran || []).filter(p => p.id !== paymentId);
             try {
-                if (!is_preview) await setDoc(doc(db, "santri", s.id), { pembayaran: updated }, { merge: true });
-                s.pembayaran = updated;
+                await mutateSantriPembayaran(s.id, (list) => list.filter(p => p.id !== paymentId));
                 renderSPPTabel(s);
                 renderAll();
                 showToast("Catatan pembayaran dihapus", "yellow");
@@ -1558,15 +1844,16 @@
 
             doc.text("Telah Terima Dari", leftCol, currentY);
             doc.setFont(undefined, 'bold');
-            doc.text(`: ${s.nama} (${s.kelas})`, valueCol, currentY); currentY += 6;
+            doc.text(`: ${s.nama} (${s.kelas || '-'})`, valueCol, currentY); currentY += 6;
 
             doc.setFont(undefined, 'normal');
             doc.text("Untuk Pembayaran", leftCol, currentY);
-            const peruntukan = p.jenis === 'SPP' ? `SPP Bulan ${p.bulan}` : p.jenis;
+            const tahunText = (p.tahun && p.tahun !== '-') ? ` ${p.tahun}` : '';
+            const peruntukan = p.jenis === 'SPP' ? `SPP Bulan ${p.bulan}${tahunText}` : p.jenis;
             doc.text(`: ${peruntukan}`, valueCol, currentY); currentY += 6;
 
             doc.text("Tanggal Bayar", leftCol, currentY);
-            doc.text(`: ${p.tanggal}`, valueCol, currentY); currentY += 6;
+            doc.text(`: ${formatTglID(p.tanggal)}`, valueCol, currentY); currentY += 6;
 
             if(p.catatan) {
                 doc.text("Catatan", leftCol, currentY);
@@ -1613,8 +1900,12 @@
             w.document.close();
         };
 
-        window.openScanner = () => {
+        window.openScanner = async () => {
             if(currentUserRole === 'admin') return; 
+            if(html5QrcodeScanner) {
+                await html5QrcodeScanner.clear().catch(e => console.error(e));
+                html5QrcodeScanner = null;
+            }
             document.getElementById('scan-log').innerHTML = '';
             document.getElementById('modal-scanner').classList.remove('hidden');
             html5QrcodeScanner = new Html5QrcodeScanner("reader", { fps: 10, qrbox: {width: 250, height: 250} }, false);
@@ -1622,8 +1913,134 @@
         };
 
         window.closeScanner = () => {
-            if(html5QrcodeScanner) html5QrcodeScanner.clear().catch(e => console.error(e));
+            if(html5QrcodeScanner) {
+                html5QrcodeScanner.clear().catch(e => console.error(e));
+                html5QrcodeScanner = null;
+            }
             document.getElementById('modal-scanner').classList.add('hidden');
+        };
+
+        function buildHadirRiwayat(latestRiwayat, baseSantri, todayStr, nowIso, defaultCatatan) {
+            const list = latestRiwayat ? [...latestRiwayat] : [];
+            const idx = list.findIndex(r => r.timestamp && getLocalDateStr(r.timestamp) === todayStr);
+            const prev = getLastProgress({ ...baseSantri, riwayat: list });
+            const cur = idx !== -1 ? list[idx] : {};
+            const oldCatatan = idx !== -1 ? cur.catatan : '';
+            const catatan = (oldCatatan && oldCatatan !== 'Belum Scan Absen') ? oldCatatan : defaultCatatan;
+            const entry = {
+                kehadiran: 'Hadir',
+                timestamp: nowIso,
+                catatan,
+                jilid: hasProgressVal(cur.jilid) ? cur.jilid : (hasProgressVal(baseSantri.jilid) ? baseSantri.jilid : prev.jilid),
+                halaman: hasProgressVal(cur.halaman) ? cur.halaman : prev.halaman,
+                surah: hasProgressVal(cur.surah) ? cur.surah : prev.surah,
+                ayat: hasProgressVal(cur.ayat) ? cur.ayat : prev.ayat,
+                nilaiHafalan: cur.nilaiHafalan || baseSantri.nilaiHafalan || '-',
+                nilaiJilid: cur.nilaiJilid || baseSantri.nilaiJilid || '-'
+            };
+            if (idx !== -1) {
+                list[idx] = { ...cur, ...entry };
+            } else {
+                list.unshift(entry);
+            }
+            return list;
+        }
+
+        async function markSantriHadir(s, todayStr, nowIso, defaultCatatan) {
+            const applyLocal = (riwayatBaru) => {
+                const todayRow = riwayatBaru.find(r => r.timestamp && getLocalDateStr(r.timestamp) === todayStr) || riwayatBaru[0];
+                s.riwayat = riwayatBaru;
+                s.kehadiran = 'Hadir';
+                s.jilid = todayRow.jilid; s.halaman = todayRow.halaman;
+                s.surah = todayRow.surah; s.ayat = todayRow.ayat;
+            };
+            if (is_preview) {
+                applyLocal(buildHadirRiwayat(s.riwayat, s, todayStr, nowIso, defaultCatatan));
+                return;
+            }
+            const ref = doc(db, "santri", s.id);
+            const riwayatBaru = await runTransaction(db, async (tx) => {
+                const snap = await tx.get(ref);
+                const latest = snap.exists() ? snap.data() : s;
+                const updated = buildHadirRiwayat(latest.riwayat, latest, todayStr, nowIso, defaultCatatan);
+                const todayRow = updated.find(r => r.timestamp && getLocalDateStr(r.timestamp) === todayStr) || updated[0];
+                tx.set(ref, {
+                    kehadiran: 'Hadir',
+                    jilid: todayRow.jilid, halaman: todayRow.halaman,
+                    surah: todayRow.surah, ayat: todayRow.ayat,
+                    riwayat: updated
+                }, { merge: true });
+                return updated;
+            });
+            applyLocal(riwayatBaru);
+        }
+
+        window.toggleModeLibur = async () => {
+            const nextVal = !isHolidayMode;
+            const msg = nextVal
+                ? "Aktifkan Mode Libur? Auto-Alpa, Scan Absen, dan Hadir Semua akan berhenti sementara."
+                : "Matikan Mode Libur dan kembali ke hari ngaji aktif?";
+            if (!confirm(msg)) return;
+            try {
+                if (!is_preview) {
+                    await setDoc(doc(db, "settings", "libur"), {
+                        active: nextVal,
+                        updatedBy: currentUserName || currentUserRole,
+                        updatedAt: new Date().toISOString()
+                    });
+                }
+                isHolidayMode = nextVal;
+                if (!nextVal) {
+                    lastAutoAlpaDate = '';
+                    await runAutoAlpa();
+                }
+                renderAll();
+                showToast(nextVal ? "Mode Libur diaktifkan!" : "Mode Libur dimatikan, absensi aktif kembali.", nextVal ? "amber" : "green");
+            } catch (err) {
+                alert("Gagal mengubah Mode Libur: " + err.message);
+            }
+        };
+
+        window.absenHadirSemua = async () => {
+            if (currentUserRole === 'admin') return;
+            if (isHolidayMode) {
+                showToast("Sedang Mode Libur.", "amber");
+                return;
+            }
+            const day = new Date().getDay();
+            if (day === 0 || day === 6) {
+                showToast("Hari libur (akhir pekan).", "amber");
+                return;
+            }
+            const selectedClass = document.getElementById('filter-kelas-tabel').value;
+            const todayStr = getLocalDateStr();
+            const targets = dataStore.filter(s => {
+                if (!canManageKelas(s.kelas)) return false;
+                if (selectedClass !== 'Semua' && s.kelas !== selectedClass) return false;
+                const todayEntry = (s.riwayat || []).find(r => r.timestamp && getLocalDateStr(r.timestamp) === todayStr);
+                if (!todayEntry) return true;
+                return todayEntry.kehadiran !== 'Hadir' && todayEntry.kehadiran !== 'Izin' && todayEntry.kehadiran !== 'Sakit';
+            });
+
+            if (targets.length === 0) {
+                showToast("Semua santri sudah Hadir atau berstatus Izin/Sakit.", "amber");
+                return;
+            }
+            const labelKelas = selectedClass === 'Semua' ? 'semua kelas Anda' : selectedClass;
+            if (!confirm(`Tandai ${targets.length} santri di ${labelKelas} sebagai Hadir hari ini? (Santri Izin/Sakit tidak diubah)`)) return;
+
+            const nowIso = new Date().toISOString();
+            try {
+                for (let i = 0; i < targets.length; i += 20) {
+                    const chunk = targets.slice(i, i + 20);
+                    await Promise.all(chunk.map(s => markSantriHadir(s, todayStr, nowIso, 'Hadir (Absen Massal)')));
+                }
+                renderAll();
+                showToast(`${targets.length} santri berhasil diabsen Hadir!`);
+            } catch (err) {
+                console.error(err);
+                showToast("Sebagian/semua absen gagal disimpan. Cek koneksi.", "red");
+            }
         };
 
         async function onScanSuccess(decodedText, decodedResult) {
@@ -1640,37 +2057,48 @@
                 showToast("Santri tidak ditemukan!", "red"); return;
             }
             
-            const canManage = currentUserRole === 'ustadz' && (currentUserClasses.includes('Semua') || currentUserClasses.includes(s.kelas));
-            if(!canManage) {
+            if(!canManageKelas(s.kelas)) {
                 showToast("Bukan santri kelas Anda.", "red"); return;
             }
 
             const currentTimestamp = new Date().toISOString();
             const todayStr = getLocalDateStr();
-            const newData = { kehadiran: 'Hadir', timestamp: currentTimestamp, catatan: 'Hadir via Scan Barcode' };
 
-            const logUl = document.getElementById('scan-log');
-            const d = new Date(); const timeStr = `${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;
-            logUl.innerHTML = `<li><i class="fa-solid fa-check-circle text-green-500 mr-1"></i> <b>${escHTML(s.nama)}</b> - Masuk (${timeStr})</li>` + logUl.innerHTML;
-
-            let riwayatBaru = s.riwayat ? [...s.riwayat] : [];
-            let mergedData = { ...newData, jilid: s.jilid || '-', halaman: s.halaman || '-', surah: s.surah || '-', ayat: s.ayat || '-', nilaiHafalan: s.nilaiHafalan || '-', nilaiJilid: s.nilaiJilid || '-' };
-            let existingIndex = riwayatBaru.findIndex(r => r.timestamp && getLocalDateStr(r.timestamp) === todayStr);
-            if (existingIndex !== -1) riwayatBaru[existingIndex] = { ...riwayatBaru[existingIndex], ...newData };
-            else riwayatBaru.unshift(mergedData);
-
-            s.riwayat = riwayatBaru;
-            s.kehadiran = 'Hadir';
-            if (is_preview) {
-                renderAll();
-            } else {
-                try {
-                    await setDoc(doc(db, "santri", studentId), { kehadiran: 'Hadir', riwayat: riwayatBaru }, { merge: true });
-                } catch(err) { console.error(err); }
+            try {
+                await markSantriHadir(s, todayStr, currentTimestamp, 'Hadir via Scan Barcode');
+                if (is_preview) renderAll();
+                const logUl = document.getElementById('scan-log');
+                const d = new Date();
+                const timeStr = `${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;
+                logUl.innerHTML = `<li><i class="fa-solid fa-check-circle text-green-500 mr-1"></i> <b>${escHTML(s.nama)}</b> - Masuk (${timeStr})</li>` + logUl.innerHTML;
+                showToast(`Absen ${s.nama} berhasil tercatat Hadir!`);
+            } catch(err) {
+                delete scanHistoryMap[studentId];
+                console.error(err);
+                showToast("Gagal menyimpan absen! Periksa koneksi internet.", "red");
             }
         }
 
         function onScanFailure(error) { }
+
+        function generateUniqueSantriId() {
+            let candidate = '';
+            do {
+                const rand = (window.crypto && crypto.randomUUID)
+                    ? crypto.randomUUID().replace(/-/g, '').slice(0, 8).toUpperCase()
+                    : String(Math.floor(10000000 + Math.random() * 90000000));
+                candidate = 'ST' + rand;
+            } while (dataStore.some(x => x.id === candidate));
+            return candidate;
+        }
+
+        let editingLastProgress = { surah: '-', ayat: '-', halaman: '-' };
+
+        function populateKelasOptions() {
+            const listEl = document.getElementById('form-kelas-list');
+            if (!listEl) return;
+            listEl.innerHTML = Array.from(classesSet).sort().map(cls => `<option value="${escHTML(cls)}"></option>`).join('');
+        }
 
         // ==========================================
         // MODALS & CRUD SANTRI
@@ -1680,12 +2108,11 @@
             document.getElementById('santri-form').reset();
             document.getElementById('form-id').value = '';
             document.getElementById('modal-title').innerText = 'Tambah Santri Baru';
+            editingLastProgress = { surah: '-', ayat: '-', halaman: '-' };
             
-            const selectKelas = document.getElementById('form-kelas'); selectKelas.innerHTML = '';
-            Array.from(classesSet).sort().forEach(cls => { selectKelas.innerHTML += `<option value="${escHTML(cls)}">${escHTML(cls)}</option>`; });
-            
+            populateKelasOptions();
             let defaultVal = currentUserClasses.find(c => c !== 'Semua') || Array.from(classesSet)[0] || '';
-            selectKelas.value = defaultVal;
+            document.getElementById('form-kelas').value = defaultVal;
 
             document.getElementById('form-halaman').value = "-"; document.getElementById('form-surah').value = "-";
             document.getElementById('form-ayat').value = "-"; document.getElementById('form-nilai-hafalan').value = "Lancar";
@@ -1698,83 +2125,143 @@
         window.editSantri = (id) => {
             if(currentUserRole === 'admin') return;
             const s = dataStore.find(x => x.id === id);
-            const canManage = currentUserRole === 'ustadz' && (currentUserClasses.includes('Semua') || currentUserClasses.includes(s.kelas));
-            if(!canManage) { alert("Akses Ditolak."); return; }
+            if(!s) return;
+            if(!canManageKelas(s.kelas)) { alert("Akses Ditolak."); return; }
             
-            if(s) {
-                document.getElementById('form-id').value = s.id; document.getElementById('form-nama').value = s.nama;
-                const selectKelas = document.getElementById('form-kelas'); selectKelas.innerHTML = '';
-                Array.from(classesSet).sort().forEach(cls => { selectKelas.innerHTML += `<option value="${escHTML(cls)}">${escHTML(cls)}</option>`; });
-                selectKelas.value = s.kelas;
-                document.getElementById('form-kehadiran').value = s.kehadiran; document.getElementById('form-jilid').value = s.jilid;
-                document.getElementById('form-halaman').value = s.halaman; document.getElementById('form-surah').value = s.surah;
-                document.getElementById('form-ayat').value = s.ayat; document.getElementById('form-nilai-hafalan').value = s.nilaiHafalan || s.keterangan || 'Lancar';
-                document.getElementById('form-nilai-jilid').value = s.nilaiJilid || s.keterangan || 'Lancar';
-                document.getElementById('form-catatan').value = s.catatan || '';
-                document.getElementById('modal-title').innerText = 'Update Progres Santri';
-                document.getElementById('modal-form').classList.remove('hidden');
+            editingLastProgress = getLastProgress(s);
+            document.getElementById('form-id').value = s.id; document.getElementById('form-nama').value = s.nama;
+            populateKelasOptions();
+            document.getElementById('form-kelas').value = s.kelas || '';
+            document.getElementById('form-kehadiran').value = s.kehadiran;
+            document.getElementById('form-jilid').value = s.jilid || '';
+            if (s.kehadiran === 'Hadir') {
+                document.getElementById('form-halaman').value = hasProgressVal(s.halaman) ? s.halaman : (hasProgressVal(editingLastProgress.halaman) ? editingLastProgress.halaman : '');
+                document.getElementById('form-surah').value = hasProgressVal(s.surah) ? s.surah : (hasProgressVal(editingLastProgress.surah) ? editingLastProgress.surah : '');
+                document.getElementById('form-ayat').value = hasProgressVal(s.ayat) ? s.ayat : (hasProgressVal(editingLastProgress.ayat) ? editingLastProgress.ayat : '');
+            } else {
+                document.getElementById('form-halaman').value = '';
+                document.getElementById('form-surah').value = '';
+                document.getElementById('form-ayat').value = '';
             }
+            document.getElementById('form-nilai-hafalan').value = s.nilaiHafalan || s.keterangan || 'Lancar';
+            document.getElementById('form-nilai-jilid').value = s.nilaiJilid || s.keterangan || 'Lancar';
+            document.getElementById('form-catatan').value = s.catatan || '';
+            document.getElementById('modal-title').innerText = 'Update Progres Santri';
+            document.getElementById('modal-form').classList.remove('hidden');
         };
+
+        document.getElementById('form-kehadiran').addEventListener('change', (e) => {
+            const halEl = document.getElementById('form-halaman');
+            const surahEl = document.getElementById('form-surah');
+            const ayatEl = document.getElementById('form-ayat');
+            if (e.target.value !== 'Hadir') {
+                if (hasProgressVal(halEl.value) || hasProgressVal(surahEl.value) || hasProgressVal(ayatEl.value)) {
+                    editingLastProgress = {
+                        halaman: hasProgressVal(halEl.value) ? halEl.value : editingLastProgress.halaman,
+                        surah: hasProgressVal(surahEl.value) ? surahEl.value : editingLastProgress.surah,
+                        ayat: hasProgressVal(ayatEl.value) ? ayatEl.value : editingLastProgress.ayat
+                    };
+                }
+                halEl.value = '';
+                surahEl.value = '';
+                ayatEl.value = '';
+            } else {
+                halEl.value = hasProgressVal(editingLastProgress.halaman) ? editingLastProgress.halaman : '';
+                surahEl.value = hasProgressVal(editingLastProgress.surah) ? editingLastProgress.surah : '';
+                ayatEl.value = hasProgressVal(editingLastProgress.ayat) ? editingLastProgress.ayat : '';
+            }
+        });
 
         document.getElementById('santri-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             if(currentUserRole === 'admin') return;
             
-            let finalKelas = document.getElementById('form-kelas').value;
-            const id = document.getElementById('form-id').value || 'ST' + Math.floor(100000 + Math.random() * 900000); 
+            let finalKelas = document.getElementById('form-kelas').value.trim();
+            if (!finalKelas) { alert("Nama kelas wajib diisi."); return; }
+            const existingId = document.getElementById('form-id').value;
+            const id = existingId || generateUniqueSantriId();
             const currentTimestamp = new Date().toISOString();
             const todayStr = getLocalDateStr();
+            const oldDoc = dataStore.find(x => x.id === id);
+            const prevProgress = oldDoc ? getLastProgress(oldDoc) : editingLastProgress;
+            const kehadiran = document.getElementById('form-kehadiran').value;
+            const isHadir = kehadiran === 'Hadir';
+
+            const rawHal = document.getElementById('form-halaman').value.trim();
+            const rawSurah = document.getElementById('form-surah').value.trim();
+            const rawAyat = document.getElementById('form-ayat').value.trim();
+            const halaman = isHadir ? (hasProgressVal(rawHal) ? rawHal : prevProgress.halaman) : '-';
+            const surah = isHadir ? (hasProgressVal(rawSurah) ? rawSurah : prevProgress.surah) : '-';
+            const ayat = isHadir ? (hasProgressVal(rawAyat) ? rawAyat : prevProgress.ayat) : '-';
+            const lastProgress = (isHadir && (hasProgressVal(halaman) || hasProgressVal(surah) || hasProgressVal(ayat)))
+                ? { halaman, surah, ayat }
+                : { halaman: prevProgress.halaman, surah: prevProgress.surah, ayat: prevProgress.ayat };
 
             const newData = {
-                id: id, nama: document.getElementById('form-nama').value, kelas: finalKelas, kehadiran: document.getElementById('form-kehadiran').value,
-                jilid: document.getElementById('form-jilid').value, halaman: document.getElementById('form-halaman').value, surah: document.getElementById('form-surah').value,
-                ayat: document.getElementById('form-ayat').value, nilaiHafalan: document.getElementById('form-nilai-hafalan').value,
-                nilaiJilid: document.getElementById('form-nilai-jilid').value, catatan: document.getElementById('form-catatan').value, timestamp: currentTimestamp 
+                id: id, nama: document.getElementById('form-nama').value, kelas: finalKelas, kehadiran: kehadiran,
+                jilid: document.getElementById('form-jilid').value, halaman: halaman, surah: surah,
+                ayat: ayat, nilaiHafalan: document.getElementById('form-nilai-hafalan').value,
+                nilaiJilid: document.getElementById('form-nilai-jilid').value, catatan: document.getElementById('form-catatan').value,
+                lastProgress: lastProgress, timestamp: currentTimestamp 
             };
 
-            const oldDoc = dataStore.find(x => x.id === id);
-            let riwayatBaru = oldDoc && oldDoc.riwayat ? [...oldDoc.riwayat] : [];
-            let existingIndex = riwayatBaru.findIndex(r => r.timestamp && getLocalDateStr(r.timestamp) === todayStr);
-            if (existingIndex !== -1) riwayatBaru[existingIndex] = { ...riwayatBaru[existingIndex], ...newData };
-            else riwayatBaru.unshift({ ...newData });
+            const mergeRiwayat = (baseList) => {
+                const list = baseList ? [...baseList] : [];
+                const idx = list.findIndex(r => r.timestamp && getLocalDateStr(r.timestamp) === todayStr);
+                if (idx !== -1) list[idx] = { ...list[idx], ...newData };
+                else list.unshift({ ...newData });
+                return list;
+            };
 
             try {
                 if (is_preview) {
+                    const riwayatBaru = mergeRiwayat(oldDoc && oldDoc.riwayat);
                     if (oldDoc) {
                         Object.assign(oldDoc, newData, { riwayat: riwayatBaru });
                     } else {
                         dataStore.push({ ...newData, riwayat: riwayatBaru, pembayaran: [] });
                     }
                     renderAll();
+                } else if (existingId) {
+                    const ref = doc(db, "santri", id);
+                    await runTransaction(db, async (tx) => {
+                        const snap = await tx.get(ref);
+                        const latestRiwayat = snap.exists() ? snap.data().riwayat : (oldDoc && oldDoc.riwayat);
+                        tx.set(ref, { ...newData, riwayat: mergeRiwayat(latestRiwayat) }, { merge: true });
+                    });
                 } else {
-                    await setDoc(doc(db, "santri", id), { ...newData, riwayat: riwayatBaru }, { merge: true });
+                    await setDoc(doc(db, "santri", id), { ...newData, riwayat: mergeRiwayat([]), pembayaran: [] });
                 }
-                closeModal(); showToast();
+                closeModal();
+                showToast(existingId ? `Data santri ${newData.nama} berhasil diperbarui!` : `Santri ${newData.nama} berhasil ditambahkan!`);
             } catch(err) { alert(err.message); }
         });
 
         window.deleteSantri = async (id) => {
             if(currentUserRole === 'admin') return;
             const s = dataStore.find(x => x.id === id);
-            const canManage = currentUserRole === 'ustadz' && (currentUserClasses.includes('Semua') || currentUserClasses.includes(s.kelas));
-            if(!canManage) return;
+            if(!s || !canManageKelas(s.kelas)) return;
 
             if(confirm("Yakin hapus data santri ini?")) {
-                if(is_preview) { dataStore = dataStore.filter(x => x.id !== id); renderAll(); } 
-                else { await deleteDoc(doc(db, "santri", id)); }
+                try {
+                    if(is_preview) { dataStore = dataStore.filter(x => x.id !== id); renderAll(); } 
+                    else { await deleteDoc(doc(db, "santri", id)); }
+                    showToast(`Data santri ${s.nama} berhasil dihapus!`, "yellow");
+                } catch(err) { alert(err.message); }
             }
         };
 
         window.showHistory = (id) => {
             const s = dataStore.find(x => x.id === id); if(!s) return;
             document.getElementById('hist-nama').innerText = s.nama;
-            const tbody = document.getElementById('hist-tbody'); tbody.innerHTML = '';
+            const tbody = document.getElementById('hist-tbody');
             
             if(s.riwayat && s.riwayat.length > 0) {
-                s.riwayat.forEach(r => {
+                tbody.innerHTML = s.riwayat.map(r => {
                     const dt = new Date(r.timestamp); const fmt = `${dt.getDate()}/${dt.getMonth()+1}/${dt.getFullYear()} ${dt.getHours()}:${String(dt.getMinutes()).padStart(2,'0')}`;
-                    tbody.innerHTML += `<tr class="border-b hover:bg-gray-50"><td class="p-2 text-gray-600 whitespace-nowrap">${fmt}</td><td class="p-2 whitespace-nowrap">${getStatusBadge(r.kehadiran)}</td><td class="p-2 whitespace-nowrap">${escHTML(r.surah)} <br><span class="text-gray-500 text-[10px]">(${escHTML(r.ayat)})</span></td><td class="p-2 whitespace-nowrap">${escHTML(r.jilid)} <br><span class="text-gray-500 text-[10px]">(Hal ${escHTML(r.halaman)})</span></td><td class="p-2 whitespace-nowrap"><div class="mb-1 flex items-center space-x-1"><span class="text-[9px] text-gray-400 w-4">H:</span> ${getKetBadge(r.nilaiHafalan||r.keterangan)}</div><div class="flex items-center space-x-1"><span class="text-[9px] text-gray-400 w-4">J:</span> ${getKetBadge(r.nilaiJilid||r.keterangan)}</div></td><td class="p-2 text-xs italic text-gray-600 break-words whitespace-normal min-w-[150px]">${escHTML(r.catatan || '-')}</td></tr>`;
-                });
+                    const disp = getDisplayNgaji(r);
+                    return `<tr class="border-b hover:bg-gray-50"><td class="p-2 text-gray-600 whitespace-nowrap">${fmt}</td><td class="p-2 whitespace-nowrap">${getStatusBadge(r.kehadiran)}</td><td class="p-2 whitespace-nowrap">${r.kehadiran === 'Hadir' ? `${escHTML(disp.surah)} <br><span class="text-gray-500 text-[10px]">(${escHTML(disp.ayat)})</span>` : '-'}</td><td class="p-2 whitespace-nowrap">${escHTML(disp.jilid)} <br><span class="text-gray-500 text-[10px]">(Hal ${escHTML(disp.halaman)})</span></td><td class="p-2 whitespace-nowrap"><div class="mb-1 flex items-center space-x-1"><span class="text-[9px] text-gray-400 w-4">H:</span> ${getKetBadge(r.nilaiHafalan||r.keterangan)}</div><div class="flex items-center space-x-1"><span class="text-[9px] text-gray-400 w-4">J:</span> ${getKetBadge(r.nilaiJilid||r.keterangan)}</div></td><td class="p-2 text-xs italic text-gray-600 break-words whitespace-normal min-w-[150px]">${escHTML(r.catatan || '-')}</td></tr>`;
+                }).join('');
             } else { tbody.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-gray-400">Belum ada riwayat</td></tr>'; }
             document.getElementById('modal-history').classList.remove('hidden');
         };
@@ -1790,13 +2277,22 @@
         document.getElementById('lembaga-form').addEventListener('submit', async (e) => {
             e.preventDefault(); if (currentUserRole !== 'admin') return;
             const newName = document.getElementById('form-edit-lembaga').value;
-            if (is_preview) { currentLembagaName = newName; document.getElementById('dash-title').innerText = currentLembagaName; closeLembagaModal(); showToast(); } 
+            if (is_preview) { currentLembagaName = newName; document.getElementById('dash-title').innerText = currentLembagaName; closeLembagaModal(); showToast("Nama lembaga berhasil diperbarui!"); } 
             else {
                 try {
                     let updatePromises = [];
-                    const usersSnap = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js").then(m => m.getDocs(collection(db, "users")));
+                    const usersSnap = await getDocs(collection(db, "users"));
                     usersSnap.forEach(docSnap => { if (docSnap.data().role === 'admin') updatePromises.push(setDoc(doc(db, "users", docSnap.id), { lembaga: newName }, { merge: true })); });
-                    await Promise.all(updatePromises); closeLembagaModal(); showToast();
+                    if (updatePromises.length === 0 && currentUserId) {
+                        updatePromises.push(setDoc(doc(db, "users", currentUserId), { role: 'admin', lembaga: newName }, { merge: true }));
+                    }
+                    updatePromises.push(setDoc(doc(db, "settings", "lembaga"), { nama: newName }, { merge: true }));
+                    await Promise.all(updatePromises);
+                    currentLembagaName = newName;
+                    document.getElementById('dash-title').innerText = currentLembagaName;
+            const dashPengajarEl = document.getElementById('dash-pengajar-nama');
+            if (dashPengajarEl) dashPengajarEl.innerText = currentUserName || 'Pengajar';
+                    closeLembagaModal(); showToast("Nama lembaga berhasil diperbarui!");
                 } catch(err) { alert(err.message); }
             }
         });
@@ -1806,12 +2302,11 @@
             const kelas = kelasSpesifik || document.getElementById('filter-kelas-rekap').value;
             if (kelas === "Semua") { alert("Pilih satu kelas spesifik terlebih dahulu!"); return; }
             
-            const canManage = currentUserRole === 'ustadz' && (currentUserClasses.includes('Semua') || currentUserClasses.includes(kelas));
-            if (!canManage) { alert("Akses Ditolak."); return; }
+            if (!canManageKelas(kelas)) { alert("Akses Ditolak."); return; }
             
             document.getElementById('form-jurnal-kelas').value = kelas;
             const dp = document.getElementById('form-jurnal-tanggal');
-            if (tanggalSpesifik) dp.value = tanggalSpesifik; else if (!dp.value) dp.valueAsDate = new Date();
+            dp.value = tanggalSpesifik || getLocalDateStr();
             
             const targetJurnal = jurnalStore.find(j => j.id === `${kelas}_${dp.value}`);
             if(targetJurnal) { document.getElementById('form-jurnal-tadarus').value = targetJurnal.tadarus || ''; document.getElementById('form-jurnal-murojaah').value = targetJurnal.murojaah || ''; document.getElementById('form-jurnal-materi').value = targetJurnal.materi || ''; } 
@@ -1831,9 +2326,9 @@
             if (is_preview) {
                 let existingIndex = jurnalStore.findIndex(j => j.id === jId);
                 if(existingIndex !== -1) jurnalStore[existingIndex] = newData; else jurnalStore.push(newData);
-                closeJurnalModal(); renderRekap(); showToast();
+                closeJurnalModal(); renderRekap(); showToast(`Jurnal ${kelas} (${tgl}) berhasil disimpan!`);
             } else {
-                try { await setDoc(doc(db, "jurnal", jId), newData); closeJurnalModal(); showToast(); } catch(err) { alert(err.message); }
+                try { await setDoc(doc(db, "jurnal", jId), newData); closeJurnalModal(); showToast(`Jurnal ${kelas} (${tgl}) berhasil disimpan!`); } catch(err) { alert(err.message); }
             }
         });
 
@@ -1869,8 +2364,8 @@
 
         // --- REKAP & JURNAL RENDER ---
         let hariIni = new Date(); let semingguLalu = new Date(); semingguLalu.setDate(hariIni.getDate() - 6);
-        document.getElementById('filter-tanggal-mulai').valueAsDate = semingguLalu; 
-        document.getElementById('filter-tanggal-akhir').valueAsDate = hariIni;
+        document.getElementById('filter-tanggal-mulai').value = getLocalDateStr(semingguLalu); 
+        document.getElementById('filter-tanggal-akhir').value = getLocalDateStr(hariIni);
         
         document.getElementById('filter-tanggal-mulai').addEventListener('change', renderRekap); 
         document.getElementById('filter-tanggal-akhir').addEventListener('change', renderRekap); 
@@ -1881,25 +2376,24 @@
             const tglAkhir = document.getElementById('filter-tanggal-akhir').value; 
             const kelasFilter = document.getElementById('filter-kelas-rekap').value;
             const container = document.getElementById('rekap-container'); 
-            container.innerHTML = '';
-            if(!tglMulai || !tglAkhir) return;
+            if(!tglMulai || !tglAkhir) { container.innerHTML = ''; return; }
 
             let kelasRenderList = kelasFilter === "Semua" ? Array.from(classesSet).sort() : [kelasFilter];
             const currYear = new Date().getFullYear();
+            const sectionsHTML = [];
 
             kelasRenderList.forEach(kls => {
                 const pengajar = pengajarMap[kls] || "Belum diatur";
-                const canManage = currentUserRole === 'ustadz' && (currentUserClasses.includes('Semua') || currentUserClasses.includes(kls));
+                const canManage = canManageKelas(kls);
                 let btnTambahJurnal = !canManage ? '' : `<button onclick="openJurnalModal('${escQuotes(kls)}')" class="bg-indigo-600 text-white px-3 py-1.5 rounded-lg text-sm font-bold shadow hover:bg-indigo-700 transition whitespace-nowrap"><i class="fa-solid fa-plus mr-1"></i> Jurnal Hari Ini</button>`;
                 let jurnalHTML = ''; 
                 let jurnalKelasIni = jurnalStore.filter(j => j.kelas === kls && j.tanggal >= tglMulai && j.tanggal <= tglAkhir).sort((a,b) => b.tanggal.localeCompare(a.tanggal));
                 
                 if (jurnalKelasIni.length > 0) {
-                    let cardList = '';
-                    jurnalKelasIni.forEach(j => {
+                    const cardList = jurnalKelasIni.map(j => {
                         let btnEditCard = !canManage ? '' : `<button onclick="openJurnalModal('${escQuotes(kls)}', '${j.tanggal}')" class="bg-indigo-500 text-white px-2 py-1 rounded text-xs font-bold hover:bg-indigo-600">Isi/Edit Jurnal</button>`;
-                        cardList += `<div class="bg-white p-3 rounded-lg border border-indigo-100 shadow-sm"><div class="flex justify-between items-center mb-2 border-b border-gray-100 pb-2"><h4 class="font-bold text-sm text-indigo-800"><i class="fa-solid fa-book-journal-whills mr-1"></i> Jurnal Tgl: ${escHTML(j.tanggal)}</h4>${btnEditCard}</div><div class="grid grid-cols-1 md:grid-cols-3 gap-2"><div class="bg-gray-50 p-2 rounded"><p class="text-[10px] text-indigo-500 font-bold mb-0.5">Tadarus</p><p class="text-xs font-medium text-gray-800">${escHTML(j.tadarus || '-')}</p></div><div class="bg-gray-50 p-2 rounded"><p class="text-[10px] text-indigo-500 font-bold mb-0.5">Murojaah</p><p class="text-xs font-medium text-gray-800">${escHTML(j.murojaah || '-')}</p></div><div class="bg-gray-50 p-2 rounded"><p class="text-[10px] text-indigo-500 font-bold mb-0.5">Materi</p><p class="text-xs font-medium text-gray-800">${escHTML(j.materi || '-')}</p></div></div></div>`;
-                    });
+                        return `<div class="bg-white p-3 rounded-lg border border-indigo-100 shadow-sm"><div class="flex justify-between items-center mb-2 border-b border-gray-100 pb-2"><h4 class="font-bold text-sm text-indigo-800"><i class="fa-solid fa-book-journal-whills mr-1"></i> Jurnal Tgl: ${escHTML(j.tanggal)}</h4>${btnEditCard}</div><div class="grid grid-cols-1 md:grid-cols-3 gap-2"><div class="bg-gray-50 p-2 rounded"><p class="text-[10px] text-indigo-500 font-bold mb-0.5">Tadarus</p><p class="text-xs font-medium text-gray-800">${escHTML(j.tadarus || '-')}</p></div><div class="bg-gray-50 p-2 rounded"><p class="text-[10px] text-indigo-500 font-bold mb-0.5">Murojaah</p><p class="text-xs font-medium text-gray-800">${escHTML(j.murojaah || '-')}</p></div><div class="bg-gray-50 p-2 rounded"><p class="text-[10px] text-indigo-500 font-bold mb-0.5">Materi</p><p class="text-xs font-medium text-gray-800">${escHTML(j.materi || '-')}</p></div></div></div>`;
+                    }).join('');
                     jurnalHTML = `<div class="bg-indigo-50 p-4 rounded-xl shadow-sm mb-4 border border-indigo-100 relative"><div class="absolute top-4 right-4">${btnTambahJurnal}</div><h4 class="font-bold text-gray-700 mb-3"><i class="fa-solid fa-layer-group mr-2"></i>Kumpulan Jurnal</h4><div class="max-h-60 overflow-y-auto pr-2 space-y-3 custom-scrollbar">${cardList}</div></div>`;
                 } else {
                     jurnalHTML = `<div class="bg-indigo-50 p-4 rounded-xl shadow-sm mb-4 border border-indigo-100 flex justify-between items-center"><p class="text-sm text-indigo-800 italic">Belum ada jurnal untuk rentang tanggal ini.</p>${btnTambahJurnal}</div>`;
@@ -1907,7 +2401,7 @@
 
                 // Hitung Keuangan SPP & Infaq di rentang tanggal
                 let totalUangMasuk = 0;
-                let sppRows = '';
+                const sppRowsList = [];
                 dataStore.filter(s => s.kelas === kls).forEach(s => {
                     (s.pembayaran || []).forEach(p => {
                         if(p.tanggal >= tglMulai && p.tanggal <= tglAkhir) {
@@ -1915,7 +2409,7 @@
                             const btnVerifRekap = (currentUserIsBendahara && !p.verifiedDate)
                                 ? ` <button onclick="verifySPP('${escQuotes(s.id)}', '${escQuotes(p.id)}', '${getLocalDateStr()}')" class="ml-1 bg-indigo-600 text-white px-1.5 py-0.5 rounded text-[10px] font-bold hover:bg-indigo-700">Terima</button>`
                                 : '';
-                            sppRows += `
+                            sppRowsList.push(`
                                 <tr class="border-b text-xs">
                                     <td class="p-2">${escHTML(p.tanggal)}</td>
                                     <td class="p-2 font-bold">${escHTML(s.nama)}</td>
@@ -1924,10 +2418,11 @@
                                     <td class="p-2 text-gray-500">${escHTML(p.penerima || '-')}</td>
                                     <td class="p-2 whitespace-nowrap">${getVerifikasiBadge(p)}${btnVerifRekap}</td>
                                 </tr>
-                            `;
+                            `);
                         }
                     });
                 });
+                const sppRows = sppRowsList.join('');
 
                 let rekapKeuanganHTML = `
                     <div class="bg-white rounded-xl shadow overflow-hidden p-4 mb-4 border border-amber-200">
@@ -1958,29 +2453,10 @@
 
                 // --- LOGIKA FILTER SEMESTER KHUSUS REKAPITULASI ABSENSI (H/S/I/A) ---
                 const chosenSemester = semesterFilterMap[kls] || 'rentang';
-                let siaMulai = tglMulai;
-                let siaAkhir = tglAkhir;
-                let semesterLabel = `Sesuai Rentang Tanggal (${tglMulai} s/d ${tglAkhir})`;
+                const { start: siaMulai, end: siaAkhir, label: semesterLabel } = getSemesterRange(chosenSemester, tglMulai, tglAkhir, currYear);
 
-                if (chosenSemester === 'ganjil') {
-                    siaMulai = `${currYear}-07-01`;
-                    siaAkhir = `${currYear}-12-31`;
-                    semesterLabel = `Semester Ganjil ${currYear} (1 Jul s/d 31 Des)`;
-                } else if (chosenSemester === 'genap') {
-                    siaMulai = `${currYear}-01-01`;
-                    siaAkhir = `${currYear}-06-30`;
-                    semesterLabel = `Semester Genap ${currYear} (1 Jan s/d 30 Jun)`;
-                } else if (chosenSemester === 'ganjil_prev') {
-                    siaMulai = `${currYear - 1}-07-01`;
-                    siaAkhir = `${currYear - 1}-12-31`;
-                    semesterLabel = `Semester Ganjil ${currYear - 1} (Tahun Lalu)`;
-                } else if (chosenSemester === 'semua') {
-                    siaMulai = '2000-01-01';
-                    siaAkhir = '2099-12-31';
-                    semesterLabel = `Semua Waktu (Total Keseluruhan)`;
-                }
-
-                let tabelSIAHTML = '', rekapSIATbody = '', tabelTbody = '', adaDataSantri = false;
+                const rekapSIARows = [], tabelRows = [];
+                let adaDataSantri = false;
                 
                 dataStore.filter(s => s.kelas === kls).forEach(s => {
                     let riwayatDalamSemester = (s.riwayat || []).filter(r => {
@@ -1996,7 +2472,7 @@
                         if(r.kehadiran === 'Alpa') countA++;
                     });
 
-                    rekapSIATbody += `
+                    rekapSIARows.push(`
                         <tr class="border-b hover:bg-gray-50 text-center font-bold">
                             <td class="p-3 text-left text-gray-800">${escHTML(s.nama)}</td>
                             <td class="p-3 text-green-600">${countH}</td>
@@ -2004,7 +2480,7 @@
                             <td class="p-3 text-yellow-500">${countI}</td>
                             <td class="p-3 text-red-600">${countA}</td>
                         </tr>
-                    `;
+                    `);
 
                     let riwayatDalamRange = (s.riwayat || []).filter(r => { 
                         const tglRiwayat = r.timestamp ? getLocalDateStr(r.timestamp) : ''; 
@@ -2016,29 +2492,29 @@
                         riwayatDalamRange.forEach(adaData => {
                             let dtRaw = new Date(adaData.timestamp); 
                             let tglCetak = `${String(dtRaw.getDate()).padStart(2,'0')}/${String(dtRaw.getMonth()+1).padStart(2,'0')}`;
-                            tabelTbody += `
+                            const disp = getDisplayNgaji(adaData);
+                            tabelRows.push(`
                                 <tr class="border-b hover:bg-gray-50">
                                     <td class="p-3 text-xs text-gray-500 font-bold whitespace-nowrap">${tglCetak}</td>
                                     <td class="p-3 font-bold text-gray-800 whitespace-nowrap">${escHTML(s.nama)}</td>
                                     <td class="p-3 whitespace-nowrap">${getStatusBadge(adaData.kehadiran)}</td>
-                                    <td class="p-3 whitespace-nowrap">${escHTML(adaData.surah)} <br><span class="text-gray-500 text-[10px]">(Ayat ${escHTML(adaData.ayat)})</span></td>
-                                    <td class="p-3 whitespace-nowrap">${escHTML(adaData.jilid)} <br><span class="text-gray-500 text-[10px]">(Hal ${escHTML(adaData.halaman)})</span></td>
+                                    <td class="p-3 whitespace-nowrap">${adaData.kehadiran === 'Hadir' ? `${escHTML(disp.surah)} <br><span class="text-gray-500 text-[10px]">(Ayat ${escHTML(disp.ayat)})</span>` : '-'}</td>
+                                    <td class="p-3 whitespace-nowrap">${escHTML(disp.jilid)} <br><span class="text-gray-500 text-[10px]">(Hal ${escHTML(disp.halaman)})</span></td>
                                     <td class="p-3 whitespace-nowrap">
                                         <div class="mb-1 flex items-center space-x-1"><span class="text-[9px] text-gray-400 w-4">H:</span> ${getKetBadge(adaData.nilaiHafalan||adaData.keterangan)}</div>
                                         <div class="flex items-center space-x-1"><span class="text-[9px] text-gray-400 w-4">J:</span> ${getKetBadge(adaData.nilaiJilid||adaData.keterangan)}</div>
                                     </td>
                                     <td class="p-3 text-xs italic text-gray-600 break-words whitespace-normal min-w-[150px]">${escHTML(adaData.catatan || '-')}</td>
                                 </tr>
-                            `;
+                            `);
                         });
                     }
                 });
 
-                if(!adaDataSantri) {
-                     tabelTbody = '<tr><td colspan="7" class="p-4 text-center text-gray-400">Tidak ada data ngaji di rentang tanggal ini</td></tr>';
-                }
+                const rekapSIATbody = rekapSIARows.join('');
+                const tabelTbody = adaDataSantri ? tabelRows.join('') : '<tr><td colspan="7" class="p-4 text-center text-gray-400">Tidak ada data ngaji di rentang tanggal ini</td></tr>';
 
-                tabelSIAHTML = `
+                const tabelSIAHTML = `
                     <div class="bg-white rounded-xl shadow overflow-hidden p-4 mb-4 border border-gray-100">
                         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-3 pb-3 border-b gap-2">
                             <div>
@@ -2077,7 +2553,7 @@
                 `;
 
                 if (jurnalKelasIni.length > 0 || adaDataSantri || totalUangMasuk > 0 || dataStore.some(s => s.kelas === kls)) {
-                    container.innerHTML += `
+                    sectionsHTML.push(`
                         <div class="mb-10">
                             <h3 class="text-xl font-bold text-gray-800 mb-1 border-b-2 border-indigo-200 pb-2">${escHTML(kls)}</h3>
                             <p class="text-sm text-indigo-600 font-bold mb-4"><i class="fa-solid fa-user-tie mr-1"></i> Pengajar: ${escHTML(pengajar)}</p>
@@ -2103,12 +2579,15 @@
                                 </div>
                             </div>
                         </div>
-                    `;
+                    `);
                 }
             });
-            if(container.innerHTML === '') container.innerHTML = '<div class="text-center text-gray-400 p-10 bg-white rounded-xl shadow">Tidak ada aktivitas ngaji, keuangan, atau jurnal untuk kelas di rentang tanggal ini.</div>';
+            container.innerHTML = sectionsHTML.length > 0
+                ? sectionsHTML.join('')
+                : '<div class="text-center text-gray-400 p-10 bg-white rounded-xl shadow">Tidak ada aktivitas ngaji, keuangan, atau jurnal untuk kelas di rentang tanggal ini.</div>';
         }
 
+        let toastTimer = null;
         window.showToast = (msg = "Berhasil disimpan!", color = "green") => {
             const toast = document.getElementById('toast');
             const colorMap = {
@@ -2119,9 +2598,11 @@
                 indigo: 'bg-indigo-600'
             };
             const bgClass = colorMap[color] || 'bg-green-500';
-            toast.innerText = msg;
-            toast.className = `fixed bottom-24 md:bottom-5 right-5 text-white px-6 py-3 rounded-lg shadow-lg font-bold transition-opacity duration-300 z-50 opacity-100 pointer-events-auto ${bgClass}`;
-            setTimeout(() => { toast.classList.remove('opacity-100', 'pointer-events-auto'); toast.classList.add('opacity-0', 'pointer-events-none'); }, 3000);
+            const iconClass = color === 'red' ? 'fa-circle-exclamation' : 'fa-circle-check';
+            toast.innerHTML = `<i class="fa-solid ${iconClass} mr-2"></i>${escHTML(msg)}`;
+            toast.className = `fixed bottom-24 md:bottom-5 right-5 text-white px-6 py-3 rounded-lg shadow-lg font-bold transition-opacity duration-300 z-[60] opacity-100 pointer-events-auto flex items-center ${bgClass}`;
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toast.classList.remove('opacity-100', 'pointer-events-auto'); toast.classList.add('opacity-0', 'pointer-events-none'); }, 3000);
         };
 
         window.exportKelas = (kelas) => {
@@ -2136,14 +2617,18 @@
             doc.setFontSize(10);
             doc.text(`Wali Kelas: ${pengajar} | Total: ${murid.length} Santri`, pageWidth / 2, 27, { align: 'center' });
 
-            const tableData = murid.map((m, idx) => [
-                idx + 1,
-                m.nama,
-                m.kehadiran || '-',
-                `${m.jilid || '-'} (Hal ${m.halaman || '-'})`,
-                `${m.surah || '-'} (${m.ayat || '-'})`,
-                m.catatan || '-'
-            ]);
+            const tableData = murid.map((m, idx) => {
+                const statusHariIni = getTodayKehadiran(m);
+                const disp = getDisplayNgaji({ ...m, kehadiran: statusHariIni });
+                return [
+                    idx + 1,
+                    m.nama,
+                    statusHariIni,
+                    statusHariIni === 'Hadir' ? `${disp.jilid} (Hal ${disp.halaman})` : `${disp.jilid} (Hal -)`,
+                    statusHariIni === 'Hadir' ? `${disp.surah} (${disp.ayat})` : '-',
+                    m.catatan || '-'
+                ];
+            });
 
             doc.autoTable({
                 startY: 34,
@@ -2162,7 +2647,14 @@
         // ==========================================
         function handlePDFOutput(doc, filename) {
             const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-            if (isMobile) doc.save(filename); else { const blob = doc.output('blob'); window.open(URL.createObjectURL(blob), '_blank'); }
+            if (isMobile) {
+                doc.save(filename);
+            } else {
+                const url = URL.createObjectURL(doc.output('blob'));
+                const win = window.open(url, '_blank');
+                if (!win) doc.save(filename);
+                setTimeout(() => URL.revokeObjectURL(url), 60000);
+            }
         }
 
         window.exportKelasBarcode = (kelas) => {
@@ -2190,10 +2682,15 @@
         window.exportRapor = (id) => {
             if(!window.jspdf) return;
             const s = dataStore.find(x => x.id === id);
+            if(!s) return;
             const doc = new window.jspdf.jsPDF(); const pageWidth = doc.internal.pageSize.getWidth();
             doc.setFontSize(18); doc.text(`Rapor Ngaji: ${s.nama}`, pageWidth / 2, 22, { align: 'center' });
             doc.setFontSize(11); doc.text(`Kelas: ${s.kelas || '-'}`, pageWidth / 2, 30, { align: 'center' });
-            const tableData = (s.riwayat || []).map(r => { const dt = new Date(r.timestamp); return [`${dt.getDate()}/${dt.getMonth()+1}/${dt.getFullYear()}`, r.kehadiran, r.jilid + ' - ' + r.halaman, r.surah + ' (' + r.ayat + ')', `Haf: ${r.nilaiHafalan || r.keterangan || '-'}\nJld: ${r.nilaiJilid || r.keterangan || '-'}`, r.catatan || '-']; });
+            const tableData = (s.riwayat || []).map(r => {
+                const dt = new Date(r.timestamp);
+                const disp = getDisplayNgaji(r);
+                return [`${dt.getDate()}/${dt.getMonth()+1}/${dt.getFullYear()}`, r.kehadiran, disp.jilid + ' - ' + disp.halaman, r.kehadiran === 'Hadir' ? `${disp.surah} (${disp.ayat})` : '-', `Haf: ${r.nilaiHafalan || r.keterangan || '-'}\nJld: ${r.nilaiJilid || r.keterangan || '-'}`, r.catatan || '-'];
+            });
             doc.autoTable({ startY: 40, head: [['Tanggal', 'Kehadiran', 'Jilid/Hal', 'Hafalan', 'Nilai', 'Catatan']], body: tableData, theme: 'grid', headStyles: { fillColor: [79, 70, 229] }, styles: { cellPadding: 3, fontSize: 9 } });
             handlePDFOutput(doc, `Rapor_${s.nama.replace(/\s+/g, '_')}.pdf`);
         };
@@ -2224,13 +2721,7 @@
                 startY += 8;
 
                 const chosenSemester = semesterFilterMap[kls] || 'rentang';
-                let siaMulai = tglMulai;
-                let siaAkhir = tglAkhir;
-                let labelSIA = `(${tglMulai} s/d ${tglAkhir})`;
-                if (chosenSemester === 'ganjil') { siaMulai = `${currYear}-07-01`; siaAkhir = `${currYear}-12-31`; labelSIA = `Semester Ganjil ${currYear}`; }
-                else if (chosenSemester === 'genap') { siaMulai = `${currYear}-01-01`; siaAkhir = `${currYear}-06-30`; labelSIA = `Semester Genap ${currYear}`; }
-                else if (chosenSemester === 'ganjil_prev') { siaMulai = `${currYear - 1}-07-01`; siaAkhir = `${currYear - 1}-12-31`; labelSIA = `Semester Ganjil ${currYear - 1}`; }
-                else if (chosenSemester === 'semua') { siaMulai = '2000-01-01'; siaAkhir = '2099-12-31'; labelSIA = `Semua Waktu`; }
+                const { start: siaMulai, end: siaAkhir, shortLabel: labelSIA } = getSemesterRange(chosenSemester, tglMulai, tglAkhir, currYear);
 
                 let tableSIAData = []; 
                 let tableData = [];
@@ -2256,11 +2747,13 @@
                     riwayatDalamRange.forEach(r => {
                         let dt = new Date(r.timestamp); 
                         let tglStr = `${String(dt.getDate()).padStart(2,'0')}/${String(dt.getMonth()+1).padStart(2,'0')}`;
-                        tableData.push([tglStr, s.nama, r.kehadiran, r.jilid, r.surah, `H: ${r.nilaiHafalan || r.keterangan || '-'}\nJ: ${r.nilaiJilid || r.keterangan || '-'}`, r.catatan || '-']);
+                        const disp = getDisplayNgaji(r);
+                        tableData.push([tglStr, s.nama, r.kehadiran, r.kehadiran === 'Hadir' ? `${disp.jilid} (${disp.halaman})` : disp.jilid, r.kehadiran === 'Hadir' ? disp.surah : '-', `H: ${r.nilaiHafalan || r.keterangan || '-'}\nJ: ${r.nilaiJilid || r.keterangan || '-'}`, r.catatan || '-']);
                     });
                 });
 
                 if (tableSIAData.length > 0) {
+                    if (startY > doc.internal.pageSize.getHeight() - 35) { doc.addPage(); startY = 20; }
                     doc.setFontSize(9); 
                     doc.setFont(undefined, 'bold'); 
                     doc.text(`Rekapitulasi Kehadiran (H/S/I/A) - ${labelSIA}`, 14, startY); 
@@ -2289,6 +2782,7 @@
                 }
 
                 if (tableData.length > 0) {
+                    if (startY > doc.internal.pageSize.getHeight() - 35) { doc.addPage(); startY = 20; }
                     doc.autoTable({ startY: startY, head: [['Tgl', 'Nama', 'Hadir', 'Jilid', 'Hafalan', 'Nilai', 'Catatan']], body: tableData, theme: 'grid', headStyles: { fillColor: [220, 38, 38] }, styles: { cellPadding: 2, fontSize: 8 } });
                     startY = doc.lastAutoTable.finalY + 15;
                 } else { doc.setFontSize(9); doc.setFont(undefined, 'italic'); doc.text(`Tidak ada data harian ngaji.`, 14, startY); startY += 12; }
@@ -2301,7 +2795,7 @@
         // ==========================================
         function injectDummyData() {
             const today = new Date(); const yesterday = new Date(today); yesterday.setDate(yesterday.getDate() - 1);
-            const tDateStr = today.toISOString().split('T')[0]; const yDateStr = yesterday.toISOString().split('T')[0];
+            const tDateStr = getLocalDateStr(today); const yDateStr = getLocalDateStr(yesterday);
             pengajarMap = { "Kelas Madinah": "Ust. Saprudin S.Ag", "Kelas Mekkah": "Ust. Fulan, Lc" };
             usersList = [
                 { id: "U_ADMIN", email: "admin@ngaji.com", nama: "Admin Utama", role: "admin", isBendahara: false },
@@ -2347,8 +2841,68 @@
             }
         }
 
+        function resetAppState() {
+            if (unsubUsers) { unsubUsers(); unsubUsers = null; }
+            if (unsubLembaga) { unsubLembaga(); unsubLembaga = null; }
+            if (unsubLibur) { unsubLibur(); unsubLibur = null; }
+            if (unsubJurnal) { unsubJurnal(); unsubJurnal = null; }
+            if (unsubSantri) { unsubSantri(); unsubSantri = null; }
+            dataStore = [];
+            jurnalStore = [];
+            usersList = [];
+            pengajarMap = {};
+            classesSet.clear();
+            semesterFilterMap = {};
+            scanHistoryMap = {};
+            currentUserRole = 'ustadz';
+            currentUserClasses = [];
+            currentUserIsBendahara = false;
+            currentUserName = '';
+            currentUserId = '';
+            currentLembagaName = 'Aplikasi Progres Santri';
+            isHolidayMode = false;
+            isAppInitialized = false;
+            filtersInitialized = false;
+            lastAutoAlpaDate = '';
+        }
+
+        function subscribeDataStreams() {
+            if (unsubJurnal) { unsubJurnal(); unsubJurnal = null; }
+            if (unsubSantri) { unsubSantri(); unsubSantri = null; }
+
+            const canReadAllSantri = currentUserRole === 'admin' || currentUserIsBendahara || currentUserClasses.includes('Semua');
+            const canReadAllJurnal = currentUserRole === 'admin' || currentUserClasses.includes('Semua');
+            const scopedClasses = currentUserClasses.filter(c => c && c !== 'Semua').slice(0, 30);
+
+            if (canReadAllJurnal) {
+                unsubJurnal = onSnapshot(collection(db, "jurnal"), (snapshot) => {
+                    jurnalStore = [];
+                    snapshot.forEach((docSnap) => { jurnalStore.push({ id: docSnap.id, ...docSnap.data() }); });
+                    if (document.getElementById('view-rekap').classList.contains('active')) renderRekap();
+                });
+            } else if (scopedClasses.length > 0) {
+                unsubJurnal = onSnapshot(query(collection(db, "jurnal"), where("kelas", "in", scopedClasses)), (snapshot) => {
+                    jurnalStore = [];
+                    snapshot.forEach((docSnap) => { jurnalStore.push({ id: docSnap.id, ...docSnap.data() }); });
+                    if (document.getElementById('view-rekap').classList.contains('active')) renderRekap();
+                });
+            } else {
+                jurnalStore = [];
+            }
+
+            if (canReadAllSantri) {
+                unsubSantri = onSnapshot(collection(db, "santri"), (snapshot) => { dataStore = []; snapshot.forEach((docSnap) => { dataStore.push({ id: docSnap.id, ...docSnap.data() }); }); initApp(); });
+            } else if (scopedClasses.length > 0) {
+                unsubSantri = onSnapshot(query(collection(db, "santri"), where("kelas", "in", scopedClasses)), (snapshot) => { dataStore = []; snapshot.forEach((docSnap) => { dataStore.push({ id: docSnap.id, ...docSnap.data() }); }); initApp(); });
+            } else {
+                dataStore = [];
+                initApp();
+            }
+        }
+
         window.doLogout = () => {
             if (is_preview) {
+                resetAppState();
                 document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
                 const loginView = document.getElementById('view-login');
                 loginView.style.display = ''; loginView.classList.add('active');
@@ -2372,9 +2926,11 @@
                 if (ADMIN_EMAILS.includes(em.toLowerCase())) { 
                     currentUserRole = 'admin'; 
                     currentUserClasses = ['Semua']; 
+                    currentUserName = 'Admin Utama';
                 } else { 
                     currentUserRole = 'ustadz'; 
                     currentUserClasses = ['Kelas Madinah']; 
+                    currentUserName = 'Ust. Saprudin S.Ag';
                 }
                 document.getElementById('view-login').style.display = 'none'; 
                 setNavVisibility(true);
@@ -2382,81 +2938,136 @@
             } else {
                 try {
                     if (authMode === 'register') {
-                        const nm = document.getElementById('reg-nama').value; const emLower = em.toLowerCase();
-                        const role = ADMIN_EMAILS.includes(emLower) ? 'admin' : 'ustadz';
-                        const userCredential = await createUserWithEmailAndPassword(auth, em, pw);
-                        let userData = { email: emLower, nama: nm, role: role };
-                        if (role === 'admin') { userData.lembaga = 'Nama Lembaga Baru (Edit di Dashboard)'; userData.kelas = ['Semua']; } 
-                        else { const klInput = document.getElementById('reg-kelas').value; userData.kelas = klInput.split(',').map(k => k.trim()).filter(k => k.length > 0); }
+                        const nm = document.getElementById('reg-nama').value.trim(); const emLower = em.trim().toLowerCase();
+                        if (ADMIN_EMAILS.includes(emLower)) {
+                            throw new Error("Akun Admin tidak dapat didaftarkan melalui form publik.");
+                        }
+                        const klInput = document.getElementById('reg-kelas').value;
+                        const requestedKelas = klInput.split(',').map(k => k.trim()).filter(k => k.length > 0 && k.toLowerCase() !== 'semua');
+                        isRegistering = true;
+                        const userCredential = await createUserWithEmailAndPassword(auth, emLower, pw);
+                        const userData = { email: emLower, nama: nm, role: 'ustadz', approved: false, kelas: [], requestedKelas };
                         await setDoc(doc(db, "users", userCredential.user.uid), userData);
+                        isRegistering = false;
+                        await signOut(auth);
+                        toggleAuthMode();
+                        errEl.innerText = "Pendaftaran berhasil. Menunggu persetujuan Admin untuk aktivasi kelas.";
+                        errEl.classList.remove('hidden');
                     } else { await signInWithEmailAndPassword(auth, em, pw); }
-                } catch(error) { errEl.innerText = "Error: " + error.message; errEl.classList.remove('hidden'); }
+                } catch(error) { isRegistering = false; errEl.innerText = "Error: " + error.message; errEl.classList.remove('hidden'); }
             }
         });
 
         if (!is_preview) {
             onAuthStateChanged(auth, async (user) => {
                 if(user) {
-                    document.getElementById('view-login').style.display = 'none'; currentUserId = user.uid;
+                    if (isRegistering) return;
+                    resetAppState();
+                    currentUserId = user.uid;
+                    const errEl = document.getElementById('login-error');
                     try {
                         const userDocRef = doc(db, "users", user.uid); 
                         let userDoc = await getDoc(userDocRef);
-                        
-                        if(userDoc.exists()) { 
-                            const dt = userDoc.data(); 
-                            if (!ADMIN_EMAILS.includes(user.email.toLowerCase()) && dt.role === 'admin') {
-                                currentUserRole = 'ustadz';
-                            } else {
-                                currentUserRole = dt.role || (ADMIN_EMAILS.includes(user.email.toLowerCase()) ? 'admin' : 'ustadz');
+                        const isWhitelistedAdmin = ADMIN_EMAILS.includes((user.email || '').toLowerCase());
+
+                        if (!userDoc.exists() && !isWhitelistedAdmin) {
+                            await signOut(auth);
+                            errEl.innerText = "Profil akun belum terdaftar atau menunggu persetujuan Admin.";
+                            errEl.classList.remove('hidden');
+                            return;
+                        }
+                        if (userDoc.exists()) {
+                            const dt = userDoc.data();
+                            if (!isWhitelistedAdmin && dt.approved === false) {
+                                await signOut(auth);
+                                errEl.innerText = "Akun masih menunggu persetujuan Admin.";
+                                errEl.classList.remove('hidden');
+                                return;
                             }
-                            let kl = dt.kelas || ['Kelas Madinah']; 
-                            currentUserClasses = Array.isArray(kl) ? kl : [kl]; 
+                            currentUserRole = isWhitelistedAdmin ? (dt.role || 'admin') : 'ustadz';
+                            let kl = dt.kelas || [];
+                            currentUserClasses = Array.isArray(kl) ? kl : (kl ? [kl] : []);
                             currentUserIsBendahara = Boolean(dt.isBendahara);
                             currentUserName = dt.nama || user.email;
+                            if (dt.role === 'admin' && dt.lembaga) currentLembagaName = dt.lembaga;
                         } else {
-                            currentUserRole = ADMIN_EMAILS.includes(user.email.toLowerCase()) ? 'admin' : 'ustadz';
-                            currentUserClasses = currentUserRole === 'admin' ? ['Semua'] : ['Kelas Madinah'];
+                            currentUserRole = 'admin';
+                            currentUserClasses = ['Semua'];
                             currentUserIsBendahara = false;
                             currentUserName = user.email;
                         }
                     } catch(err) { 
                         console.error("Gagal menarik profil user:", err); 
-                        currentUserRole = 'ustadz';
-                        currentUserClasses = ['Kelas Madinah'];
-                        currentUserIsBendahara = false;
-                        currentUserName = user.email || '';
+                        await signOut(auth);
+                        errEl.innerText = "Gagal memuat profil akun. Coba lagi.";
+                        errEl.classList.remove('hidden');
+                        return;
                     }
 
-                    if (unsubUsers) unsubUsers();
-                    if (unsubJurnal) unsubJurnal();
-                    if (unsubSantri) unsubSantri();
-                    isAppInitialized = false;
-                    
+                    document.getElementById('view-login').style.display = 'none';
                     setNavVisibility(true);
 
-                    unsubUsers = onSnapshot(collection(db, "users"), (snap) => {
-                        pengajarMap = {};
-                        usersList = [];
-                        snap.forEach((d) => {
-                            const data = d.data();
-                            usersList.push({ id: d.id, ...data });
-                            if (d.id === currentUserId) {
-                                currentUserIsBendahara = Boolean(data.isBendahara);
-                                currentUserName = data.nama || currentUserName;
+                    try {
+                        const liburSnap = await getDoc(doc(db, "settings", "libur"));
+                        isHolidayMode = liburSnap.exists() ? Boolean(liburSnap.data().active) : false;
+                    } catch (e) { isHolidayMode = false; }
+
+                    unsubLibur = onSnapshot(doc(db, "settings", "libur"), (snap) => {
+                        const nextVal = snap.exists() ? Boolean(snap.data().active) : false;
+                        if (nextVal !== isHolidayMode) {
+                            isHolidayMode = nextVal;
+                            if (!nextVal) {
+                                lastAutoAlpaDate = '';
+                                runAutoAlpa().then(() => renderAll());
+                            } else {
+                                renderAll();
                             }
-                            if (data.role === 'admin' && data.lembaga) currentLembagaName = data.lembaga;
-                            if(data.kelas && data.nama) { if(Array.isArray(data.kelas)) data.kelas.forEach(k => { pengajarMap[k] = data.nama; }); else pengajarMap[data.kelas] = data.nama; }
-                        });
-                        if (!document.getElementById('modal-bendahara').classList.contains('hidden')) renderBendaharaList();
-                        renderAll();
+                        }
                     });
-                    unsubJurnal = onSnapshot(collection(db, "jurnal"), (snapshot) => { jurnalStore = []; snapshot.forEach((docSnap) => { jurnalStore.push({ id: docSnap.id, ...docSnap.data() }); }); renderRekap(); });
-                    unsubSantri = onSnapshot(collection(db, "santri"), (snapshot) => { dataStore = []; snapshot.forEach((docSnap) => { dataStore.push({ id: docSnap.id, ...docSnap.data() }); }); initApp(); });
+
+                    if (currentUserRole === 'admin') {
+                        unsubUsers = onSnapshot(collection(db, "users"), (snap) => {
+                            pengajarMap = {};
+                            usersList = [];
+                            snap.forEach((d) => {
+                                const data = d.data();
+                                usersList.push({ id: d.id, ...data });
+                                if (d.id === currentUserId) {
+                                    currentUserIsBendahara = Boolean(data.isBendahara);
+                                    currentUserName = data.nama || currentUserName;
+                                }
+                                if (data.role === 'admin' && data.lembaga) currentLembagaName = data.lembaga;
+                                if(data.kelas && data.nama) { if(Array.isArray(data.kelas)) data.kelas.forEach(k => { pengajarMap[k] = data.nama; }); else pengajarMap[data.kelas] = data.nama; }
+                            });
+                            if (!document.getElementById('modal-bendahara').classList.contains('hidden')) renderBendaharaList();
+                            renderAll();
+                        });
+                    } else {
+                        unsubUsers = onSnapshot(doc(db, "users", currentUserId), (snap) => {
+                            if (!snap.exists()) return;
+                            const data = snap.data();
+                            const nextBendahara = Boolean(data.isBendahara);
+                            const nextClasses = Array.isArray(data.kelas) ? data.kelas : (data.kelas ? [data.kelas] : []);
+                            const permChanged = nextBendahara !== currentUserIsBendahara || JSON.stringify(nextClasses) !== JSON.stringify(currentUserClasses);
+                            currentUserIsBendahara = nextBendahara;
+                            currentUserName = data.nama || currentUserName;
+                            currentUserClasses = nextClasses;
+                            pengajarMap = {};
+                            nextClasses.forEach(k => { if (k && k !== 'Semua') pengajarMap[k] = currentUserName; });
+                            if (permChanged) subscribeDataStreams();
+                            else renderAll();
+                        });
+                        unsubLembaga = onSnapshot(doc(db, "settings", "lembaga"), (snap) => {
+                            if (snap.exists() && snap.data().nama) {
+                                currentLembagaName = snap.data().nama;
+                                renderAll();
+                            }
+                        });
+                    }
+
+                    subscribeDataStreams();
                 } else {
-                    if (unsubUsers) { unsubUsers(); unsubUsers = null; }
-                    if (unsubJurnal) { unsubJurnal(); unsubJurnal = null; }
-                    if (unsubSantri) { unsubSantri(); unsubSantri = null; }
-                    isAppInitialized = false;
+                    resetAppState();
                     document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
                     const loginView = document.getElementById('view-login'); loginView.style.display = 'block'; loginView.classList.add('active');
                     setNavVisibility(false);

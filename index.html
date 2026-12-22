@@ -1134,6 +1134,10 @@
             return currentUserRole === 'ustadz' && (currentUserClasses.includes('Semua') || currentUserClasses.includes(kelas));
         }
 
+        function canViewSPP(kelas) {
+            return currentUserRole === 'admin' || currentUserIsBendahara || canManageKelas(kelas);
+        }
+
         function getSemesterRange(chosenSemester, tglMulai, tglAkhir, currYear = new Date().getFullYear()) {
             if (chosenSemester === 'ganjil') return { start: `${currYear}-07-01`, end: `${currYear}-12-31`, label: `Semester Ganjil ${currYear} (1 Jul s/d 31 Des)`, shortLabel: `Semester Ganjil ${currYear}` };
             if (chosenSemester === 'genap') return { start: `${currYear}-01-01`, end: `${currYear}-06-30`, label: `Semester Genap ${currYear} (1 Jan s/d 30 Jun)`, shortLabel: `Semester Genap ${currYear}` };
@@ -1472,7 +1476,7 @@
                         <div class="text-sm text-gray-600 space-y-1">
                             <p><i class="fa-solid fa-book-open text-indigo-400 mr-2"></i>${escHTML(disp.jilid)}${statusHariIni === 'Hadir' ? ` - Hal ${escHTML(disp.halaman)}` : ''}</p>
                             <p><i class="fa-solid fa-headphones text-indigo-400 mr-2"></i>${statusHariIni === 'Hadir' ? `${escHTML(disp.surah)} (Ayat ${escHTML(disp.ayat)})` : '-'}</p>
-                            <p><i class="fa-solid fa-money-bill-wave text-amber-500 mr-2"></i>${getSPPBadge(s.pembayaran)}</p>
+                            ${canViewSPP(s.kelas) ? `<p><i class="fa-solid fa-money-bill-wave text-amber-500 mr-2"></i>${getSPPBadge(s.pembayaran)}</p>` : ''}
                         </div>
                     </div>
                 `;
@@ -1494,8 +1498,10 @@
 
             filteredSantri.forEach(s => {
                 const btnBase = 'w-8 h-8 rounded-lg flex items-center justify-center transition text-sm';
-                let actionButtons = `
-                    <button onclick="openSPPModal('${escQuotes(s.id)}')" class="${btnBase} bg-amber-50 text-amber-600 hover:bg-amber-100" title="SPP / Infaq" aria-label="SPP dan Infaq ${escHTML(s.nama)}"><i class="fa-solid fa-wallet"></i></button>
+                let actionButtons = canViewSPP(s.kelas)
+                    ? `<button onclick="openSPPModal('${escQuotes(s.id)}')" class="${btnBase} bg-amber-50 text-amber-600 hover:bg-amber-100" title="SPP / Infaq" aria-label="SPP dan Infaq ${escHTML(s.nama)}"><i class="fa-solid fa-wallet"></i></button>`
+                    : '';
+                actionButtons += `
                     <button onclick="showBarcode('${escQuotes(s.id)}', '${escQuotes(s.nama)}')" class="${btnBase} bg-gray-100 text-gray-700 hover:bg-gray-200" title="Lihat Barcode" aria-label="Lihat Barcode ${escHTML(s.nama)}"><i class="fa-solid fa-barcode"></i></button>
                     <button onclick="showHistory('${escQuotes(s.id)}')" class="${btnBase} bg-green-50 text-green-600 hover:bg-green-100" title="Riwayat" aria-label="Riwayat Ngaji ${escHTML(s.nama)}"><i class="fa-solid fa-clock-rotate-left"></i></button>
                     <button onclick="exportRapor('${escQuotes(s.id)}')" class="${btnBase} bg-red-50 text-red-600 hover:bg-red-100" title="Cetak Rapor" aria-label="Cetak Rapor ${escHTML(s.nama)}"><i class="fa-solid fa-file-pdf"></i></button>
@@ -1532,7 +1538,7 @@
                         </td>
                         <td class="px-3 py-3">
                             <div class="mb-1.5">${getStatusBadge(statusHariIni)}</div>
-                            <div>${getSPPBadge(s.pembayaran)}</div>
+                            ${canViewSPP(s.kelas) ? `<div>${getSPPBadge(s.pembayaran)}</div>` : ''}
                         </td>
                         <td class="px-3 py-3 text-xs space-y-1.5">
                             <div><span class="text-[10px] font-bold text-gray-400 uppercase mr-1">Haf:</span>${hafalanText}</div>
@@ -1564,7 +1570,7 @@
                         <div class="text-xs text-gray-700 space-y-1 bg-gray-50 p-2.5 rounded-lg">
                             <div><span class="text-gray-400 font-semibold">Hafalan:</span> ${hafalanText} ${badgeHafalan}</div>
                             <div><span class="text-gray-400 font-semibold">Jilid:</span> ${jilidText} ${badgeJilid}</div>
-                            <div><span class="text-gray-400 font-semibold">SPP:</span> ${getSPPBadge(s.pembayaran)}</div>
+                            ${canViewSPP(s.kelas) ? `<div><span class="text-gray-400 font-semibold">SPP:</span> ${getSPPBadge(s.pembayaran)}</div>` : ''}
                             ${s.catatan && s.catatan !== '-' ? `<div class="italic text-gray-600"><span class="not-italic text-gray-400 font-semibold">Catatan:</span> ${escHTML(s.catatan)}</div>` : ''}
                         </div>
                         <div class="flex flex-wrap gap-2 pt-1">${actionButtons}</div>
@@ -1751,6 +1757,7 @@
         window.openSPPModal = (id) => {
             const s = dataStore.find(x => x.id === id);
             if(!s) return;
+            if(!canViewSPP(s.kelas)) { alert("Akses SPP hanya untuk Admin, Bendahara, atau Pengajar kelas ini."); return; }
 
             document.getElementById('spp-santri-id').value = s.id;
             document.getElementById('spp-santri-nama').innerText = `${s.nama} (${s.kelas})`;
@@ -2296,7 +2303,10 @@
         function populateKelasOptions() {
             const listEl = document.getElementById('form-kelas-list');
             if (!listEl) return;
-            listEl.innerHTML = Array.from(classesSet).sort().map(cls => `<option value="${escHTML(cls)}"></option>`).join('');
+            const selectableClasses = currentUserClasses.includes('Semua')
+                ? Array.from(classesSet)
+                : currentUserClasses.filter(c => c && c !== 'Semua');
+            listEl.innerHTML = selectableClasses.sort().map(cls => `<option value="${escHTML(cls)}"></option>`).join('');
         }
 
         // ==========================================
@@ -2382,11 +2392,13 @@
             
             let finalKelas = document.getElementById('form-kelas').value.trim();
             if (!finalKelas) { alert("Nama kelas wajib diisi."); return; }
+            if (!canManageKelas(finalKelas)) { alert("Akses Ditolak: Anda hanya dapat mengelola santri di kelas yang Anda ampu."); return; }
             const existingId = document.getElementById('form-id').value;
             const id = existingId || generateUniqueSantriId();
             const currentTimestamp = new Date().toISOString();
             const todayStr = getLocalDateStr();
             const oldDoc = dataStore.find(x => x.id === id);
+            if (oldDoc && !canManageKelas(oldDoc.kelas)) { alert("Akses Ditolak: Anda tidak dapat mengubah data santri kelas lain."); return; }
             const prevProgress = oldDoc ? getLastProgress(oldDoc) : editingLastProgress;
             const kehadiran = document.getElementById('form-kehadiran').value;
             const isHadir = kehadiran === 'Hadir';
@@ -2540,6 +2552,7 @@
         document.getElementById('jurnal-form').addEventListener('submit', async (e) => {
             e.preventDefault(); if(currentUserRole === 'admin') return; 
             const tgl = document.getElementById('form-jurnal-tanggal').value; const kelas = document.getElementById('form-jurnal-kelas').value;
+            if (!canManageKelas(kelas)) { alert("Akses Ditolak."); return; }
             const jId = `${kelas}_${tgl}`;
             const newData = { id: jId, kelas: kelas, tanggal: tgl, tadarus: document.getElementById('form-jurnal-tadarus').value, murojaah: document.getElementById('form-jurnal-murojaah').value, materi: document.getElementById('form-jurnal-materi').value, timestamp: new Date().toISOString() };
 
@@ -2605,71 +2618,79 @@
             kelasRenderList.forEach(kls => {
                 const pengajar = pengajarMap[kls] || "Belum diatur";
                 const canManage = canManageKelas(kls);
+                const canViewJurnal = currentUserRole === 'admin' || canManage;
                 let btnTambahJurnal = !canManage ? '' : `<button onclick="openJurnalModal('${escQuotes(kls)}')" class="bg-indigo-600 text-white px-3 py-1.5 rounded-lg text-sm font-bold shadow hover:bg-indigo-700 transition whitespace-nowrap"><i class="fa-solid fa-plus mr-1"></i> Jurnal Hari Ini</button>`;
                 let jurnalHTML = ''; 
-                let jurnalKelasIni = jurnalStore.filter(j => j.kelas === kls && j.tanggal >= tglMulai && j.tanggal <= tglAkhir).sort((a,b) => b.tanggal.localeCompare(a.tanggal));
+                let jurnalKelasIni = canViewJurnal
+                    ? jurnalStore.filter(j => j.kelas === kls && j.tanggal >= tglMulai && j.tanggal <= tglAkhir).sort((a,b) => b.tanggal.localeCompare(a.tanggal))
+                    : [];
                 
-                if (jurnalKelasIni.length > 0) {
-                    const cardList = jurnalKelasIni.map(j => {
-                        let btnEditCard = !canManage ? '' : `<button onclick="openJurnalModal('${escQuotes(kls)}', '${j.tanggal}')" class="bg-indigo-500 text-white px-2 py-1 rounded text-xs font-bold hover:bg-indigo-600">Isi/Edit Jurnal</button>`;
-                        return `<div class="bg-white p-3 rounded-lg border border-indigo-100 shadow-sm"><div class="flex justify-between items-center mb-2 border-b border-gray-100 pb-2"><h4 class="font-bold text-sm text-indigo-800"><i class="fa-solid fa-book-journal-whills mr-1"></i> Jurnal Tgl: ${escHTML(j.tanggal)}</h4>${btnEditCard}</div><div class="grid grid-cols-1 md:grid-cols-3 gap-2"><div class="bg-gray-50 p-2 rounded"><p class="text-[10px] text-indigo-500 font-bold mb-0.5">Tadarus</p><p class="text-xs font-medium text-gray-800">${escHTML(j.tadarus || '-')}</p></div><div class="bg-gray-50 p-2 rounded"><p class="text-[10px] text-indigo-500 font-bold mb-0.5">Murojaah</p><p class="text-xs font-medium text-gray-800">${escHTML(j.murojaah || '-')}</p></div><div class="bg-gray-50 p-2 rounded"><p class="text-[10px] text-indigo-500 font-bold mb-0.5">Materi</p><p class="text-xs font-medium text-gray-800">${escHTML(j.materi || '-')}</p></div></div></div>`;
-                    }).join('');
-                    jurnalHTML = `<div class="bg-indigo-50 p-4 rounded-xl shadow-sm mb-4 border border-indigo-100 relative"><div class="absolute top-4 right-4">${btnTambahJurnal}</div><h4 class="font-bold text-gray-700 mb-3"><i class="fa-solid fa-layer-group mr-2"></i>Kumpulan Jurnal</h4><div class="max-h-60 overflow-y-auto pr-2 space-y-3 custom-scrollbar">${cardList}</div></div>`;
-                } else {
-                    jurnalHTML = `<div class="bg-indigo-50 p-4 rounded-xl shadow-sm mb-4 border border-indigo-100 flex justify-between items-center"><p class="text-sm text-indigo-800 italic">Belum ada jurnal untuk rentang tanggal ini.</p>${btnTambahJurnal}</div>`;
+                if (canViewJurnal) {
+                    if (jurnalKelasIni.length > 0) {
+                        const cardList = jurnalKelasIni.map(j => {
+                            let btnEditCard = !canManage ? '' : `<button onclick="openJurnalModal('${escQuotes(kls)}', '${j.tanggal}')" class="bg-indigo-500 text-white px-2 py-1 rounded text-xs font-bold hover:bg-indigo-600">Isi/Edit Jurnal</button>`;
+                            return `<div class="bg-white p-3 rounded-lg border border-indigo-100 shadow-sm"><div class="flex justify-between items-center mb-2 border-b border-gray-100 pb-2"><h4 class="font-bold text-sm text-indigo-800"><i class="fa-solid fa-book-journal-whills mr-1"></i> Jurnal Tgl: ${escHTML(j.tanggal)}</h4>${btnEditCard}</div><div class="grid grid-cols-1 md:grid-cols-3 gap-2"><div class="bg-gray-50 p-2 rounded"><p class="text-[10px] text-indigo-500 font-bold mb-0.5">Tadarus</p><p class="text-xs font-medium text-gray-800">${escHTML(j.tadarus || '-')}</p></div><div class="bg-gray-50 p-2 rounded"><p class="text-[10px] text-indigo-500 font-bold mb-0.5">Murojaah</p><p class="text-xs font-medium text-gray-800">${escHTML(j.murojaah || '-')}</p></div><div class="bg-gray-50 p-2 rounded"><p class="text-[10px] text-indigo-500 font-bold mb-0.5">Materi</p><p class="text-xs font-medium text-gray-800">${escHTML(j.materi || '-')}</p></div></div></div>`;
+                        }).join('');
+                        jurnalHTML = `<div class="bg-indigo-50 p-4 rounded-xl shadow-sm mb-4 border border-indigo-100 relative"><div class="absolute top-4 right-4">${btnTambahJurnal}</div><h4 class="font-bold text-gray-700 mb-3"><i class="fa-solid fa-layer-group mr-2"></i>Kumpulan Jurnal</h4><div class="max-h-60 overflow-y-auto pr-2 space-y-3 custom-scrollbar">${cardList}</div></div>`;
+                    } else {
+                        jurnalHTML = `<div class="bg-indigo-50 p-4 rounded-xl shadow-sm mb-4 border border-indigo-100 flex justify-between items-center"><p class="text-sm text-indigo-800 italic">Belum ada jurnal untuk rentang tanggal ini.</p>${btnTambahJurnal}</div>`;
+                    }
                 }
 
-                // Hitung Keuangan SPP & Infaq di rentang tanggal
+                // Hitung Keuangan SPP & Infaq di rentang tanggal (khusus Admin, Bendahara, atau Pengajar kelas ini)
                 let totalUangMasuk = 0;
-                const sppRowsList = [];
-                dataStore.filter(s => s.kelas === kls).forEach(s => {
-                    (s.pembayaran || []).forEach(p => {
-                        if(p.tanggal >= tglMulai && p.tanggal <= tglAkhir) {
-                            totalUangMasuk += Number(p.nominal || 0);
-                            const btnVerifRekap = (currentUserIsBendahara && !p.verifiedDate)
-                                ? ` <button onclick="verifySPP('${escQuotes(s.id)}', '${escQuotes(p.id)}', '${getLocalDateStr()}')" class="ml-1 bg-indigo-600 text-white px-1.5 py-0.5 rounded text-[10px] font-bold hover:bg-indigo-700">Terima</button>`
-                                : '';
-                            sppRowsList.push(`
-                                <tr class="border-b text-xs">
-                                    <td class="p-2">${escHTML(p.tanggal)}</td>
-                                    <td class="p-2 font-bold">${escHTML(s.nama)}</td>
-                                    <td class="p-2">${escHTML(p.jenis === 'SPP' ? `SPP (${p.bulan})` : p.jenis)}</td>
-                                    <td class="p-2 font-bold text-green-600">Rp ${Number(p.nominal).toLocaleString('id-ID')}</td>
-                                    <td class="p-2 text-gray-500">${escHTML(p.penerima || '-')}</td>
-                                    <td class="p-2 whitespace-nowrap">${getVerifikasiBadge(p)}${btnVerifRekap}</td>
-                                </tr>
-                            `);
-                        }
-                    });
-                });
-                const sppRows = sppRowsList.join('');
-
-                let rekapKeuanganHTML = `
-                    <div class="bg-white rounded-xl shadow overflow-hidden p-4 mb-4 border border-amber-200">
-                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-3 border-b pb-2">
-                            <h4 class="font-bold text-amber-900"><i class="fa-solid fa-money-bill-wave mr-2 text-amber-500"></i>Rekap Keuangan (SPP & Infaq)</h4>
-                            <div class="text-sm font-bold text-green-700 bg-green-100 px-3 py-1 rounded-lg mt-2 md:mt-0">
-                                Total Kas Masuk: Rp ${totalUangMasuk.toLocaleString('id-ID')}
-                            </div>
-                        </div>
-                        ${sppRows ? `
-                        <div class="overflow-x-auto custom-scrollbar max-h-48">
-                            <table class="w-full text-left border-collapse min-w-[500px]">
-                                <thead>
-                                    <tr class="bg-amber-50 text-amber-900 text-[11px] uppercase">
-                                        <th class="p-2">Tgl</th>
-                                        <th class="p-2">Nama Santri</th>
-                                        <th class="p-2">Keterangan</th>
-                                        <th class="p-2">Nominal</th>
-                                        <th class="p-2">Penerima</th>
-                                        <th class="p-2">Verifikasi Bendahara</th>
+                let rekapKeuanganHTML = '';
+                if (canViewSPP(kls)) {
+                    const sppRowsList = [];
+                    dataStore.filter(s => s.kelas === kls).forEach(s => {
+                        (s.pembayaran || []).forEach(p => {
+                            if(p.tanggal >= tglMulai && p.tanggal <= tglAkhir) {
+                                totalUangMasuk += Number(p.nominal || 0);
+                                const btnVerifRekap = (currentUserIsBendahara && !p.verifiedDate)
+                                    ? ` <button onclick="verifySPP('${escQuotes(s.id)}', '${escQuotes(p.id)}', '${getLocalDateStr()}')" class="ml-1 bg-indigo-600 text-white px-1.5 py-0.5 rounded text-[10px] font-bold hover:bg-indigo-700">Terima</button>`
+                                    : '';
+                                sppRowsList.push(`
+                                    <tr class="border-b text-xs">
+                                        <td class="p-2">${escHTML(p.tanggal)}</td>
+                                        <td class="p-2 font-bold">${escHTML(s.nama)}</td>
+                                        <td class="p-2">${escHTML(p.jenis === 'SPP' ? `SPP (${p.bulan})` : p.jenis)}</td>
+                                        <td class="p-2 font-bold text-green-600">Rp ${Number(p.nominal).toLocaleString('id-ID')}</td>
+                                        <td class="p-2 text-gray-500">${escHTML(p.penerima || '-')}</td>
+                                        <td class="p-2 whitespace-nowrap">${getVerifikasiBadge(p)}${btnVerifRekap}</td>
                                     </tr>
-                                </thead>
-                                <tbody>${sppRows}</tbody>
-                            </table>
-                        </div>` : `<p class="text-xs text-gray-400 italic">Tidak ada transaksi pembayaran di rentang tanggal ini.</p>`}
-                    </div>
-                `;
+                                `);
+                            }
+                        });
+                    });
+                    const sppRows = sppRowsList.join('');
+
+                    rekapKeuanganHTML = `
+                        <div class="bg-white rounded-xl shadow overflow-hidden p-4 mb-4 border border-amber-200">
+                            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-3 border-b pb-2">
+                                <h4 class="font-bold text-amber-900"><i class="fa-solid fa-money-bill-wave mr-2 text-amber-500"></i>Rekap Keuangan (SPP & Infaq)</h4>
+                                <div class="text-sm font-bold text-green-700 bg-green-100 px-3 py-1 rounded-lg mt-2 md:mt-0">
+                                    Total Kas Masuk: Rp ${totalUangMasuk.toLocaleString('id-ID')}
+                                </div>
+                            </div>
+                            ${sppRows ? `
+                            <div class="overflow-x-auto custom-scrollbar max-h-48">
+                                <table class="w-full text-left border-collapse min-w-[500px]">
+                                    <thead>
+                                        <tr class="bg-amber-50 text-amber-900 text-[11px] uppercase">
+                                            <th class="p-2">Tgl</th>
+                                            <th class="p-2">Nama Santri</th>
+                                            <th class="p-2">Keterangan</th>
+                                            <th class="p-2">Nominal</th>
+                                            <th class="p-2">Penerima</th>
+                                            <th class="p-2">Verifikasi Bendahara</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>${sppRows}</tbody>
+                                </table>
+                            </div>` : `<p class="text-xs text-gray-400 italic">Tidak ada transaksi pembayaran di rentang tanggal ini.</p>`}
+                        </div>
+                    `;
+                }
 
                 // --- LOGIKA FILTER SEMESTER KHUSUS REKAPITULASI ABSENSI (H/S/I/A) ---
                 const chosenSemester = semesterFilterMap[kls] || 'rentang';
@@ -2950,7 +2971,7 @@
                     statusHariIni === 'Hadir' ? `${disp.jilid} (Hal ${disp.halaman})` : `${disp.jilid} (Hal -)`,
                     statusHariIni === 'Hadir' ? `${disp.surah} (${disp.ayat})` : '-',
                     `Haf: ${m.nilaiHafalan || m.keterangan || '-'} | Jld: ${m.nilaiJilid || m.keterangan || '-'}`,
-                    getSPPStatusText(m.pembayaran),
+                    canViewSPP(m.kelas) ? getSPPStatusText(m.pembayaran) : '-',
                     m.catatan || '-'
                 ];
             });
@@ -3229,7 +3250,7 @@
             if (unsubJurnal) { unsubJurnal(); unsubJurnal = null; }
             if (unsubSantri) { unsubSantri(); unsubSantri = null; }
 
-            const canReadAllSantri = currentUserRole === 'admin' || currentUserIsBendahara || currentUserClasses.includes('Semua');
+            const canReadAllSantri = currentUserRole === 'admin' || currentUserRole === 'ustadz' || currentUserIsBendahara || currentUserClasses.includes('Semua');
             const canReadAllJurnal = currentUserRole === 'admin' || currentUserClasses.includes('Semua');
             const scopedClasses = currentUserClasses.filter(c => c && c !== 'Semua').slice(0, 30);
 
